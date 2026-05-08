@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admissions | Ruhuwiko Secondary School</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="main.css">
+    <style>
+        /* Admissions page specific styles */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-navy), var(--primary-blue)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            text-align: center;
+            color: white;
+        }
+
+        .page-header h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .breadcrumb {
+            font-size: 16px;
+        }
+
+        .breadcrumb a {
+            color: var(--accent-gold);
+            text-decoration: none;
+        }
+
+        .breadcrumb span {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .admissions-content {
+            padding: 80px 0;
+        }
+
+        .admissions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+
+        .admissions-info h2 {
+            font-size: 32px;
+            color: var(--primary-navy);
+            margin-bottom: 25px;
+        }
+
+        .admissions-info p {
+            color: var(--text-gray);
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .info-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+
+        .info-list li {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--gray-light);
+            color: var(--text-gray);
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+
+        .info-list li i {
+            color: var(--accent-gold);
+            font-size: 20px;
+            margin-top: 2px;
+        }
+
+        .admissions-form {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .form-header h3 {
+            font-size: 28px;
+            color: var(--primary-navy);
+            margin-bottom: 15px;
+        }
+
+        .form-header p {
+            color: var(--text-gray);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .required-star {
+            color: var(--accent-gold);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid var(--gray-light);
+            border-radius: 10px;
+            font-size: 16px;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-navy);
+            box-shadow: 0 0 0 4px rgba(10, 36, 114, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 20px;
+            padding-right: 50px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 18px 40px;
+            background: var(--primary-navy);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 20px;
+        }
+
+        .btn-submit:hover {
+            background: var(--primary-blue);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .requirements-section {
+            padding: 80px 0;
+            background: var(--off-white);
+        }
+
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .requirement-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border-left: 4px solid var(--primary-navy);
+        }
+
+        .requirement-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .requirement-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: var(--primary-navy);
+            font-size: 24px;
+        }
+
+        .requirement-card h3 {
+            font-size: 20px;
+            color: var(--primary-navy);
+            margin-bottom: 15px;
+        }
+
+        .requirement-card p {
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        .timeline-section {
+            padding: 80px 0;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: var(--gray-light);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: 50%;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: 50%;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--primary-navy);
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.02);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .timeline-date {
+            font-size: 14px;
+            color: var(--accent-gold);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .timeline-title {
+            font-size: 18px;
+            color: var(--primary-navy);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .timeline-description {
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        .fees-section {
+            padding: 80px 0;
+            background: var(--off-white);
+        }
+
+        .fees-table {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            margin-top: 50px;
+        }
+
+        .fees-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .fees-table th {
+            background: linear-gradient(135deg, var(--primary-navy), var(--primary-blue));
+            color: white;
+            padding: 20px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .fees-table td {
+            padding: 20px;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .fees-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .fees-table tr:nth-child(even) {
+            background: var(--off-white);
+        }
+
+        .fees-table tr:hover {
+            background: var(--primary-light);
+        }
+
+        .fees-note {
+            background: var(--primary-light);
+            border-left: 4px solid var(--primary-navy);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        .fees-note h4 {
+            color: var(--primary-navy);
+            margin-bottom: 10px;
+        }
+
+        .fees-note p {
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        @media (max-width: 992px) {
+            .admissions-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                margin-left: 70px;
+                margin-right: 0;
+                text-align: left;
+            }
+
+            .timeline-dot {
+                left: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-header {
+                padding: 80px 0;
+            }
+
+            .page-header h1 {
+                font-size: 32px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline-content {
+                margin-left: 60px !important;
+            }
+
+            .fees-table {
+                overflow-x: auto;
+            }
+
+            .fees-table table {
+                min-width: 600px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-phone-alt"></i> +255 25 260 1234</span>
+                <span><i class="fas fa-envelope"></i> info@ruhuwikosec.ac.tz</span>
+                <span><i class="fas fa-map-marker-alt"></i> P.O. Box 448, Songea</span>
+            </div>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://instagram.com/ruhuwiko_secondary_school_jwtz" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN NAVIGATION -->
+    <nav class="main-nav" id="mainNav">
+        <div class="nav-container">
+            <img src="logo.jpg" alt="Ruhuwiko School Logo" class="nav-logo">
+            <div class="nav-center">
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" data-translate-nav="home">Home</a></li>
+                    <li><a href="about.html" data-translate-nav="about">About</a></li>
+                    <li><a href="academics.html" data-translate-nav="academics">Academics</a></li>
+                    <li><a href="admissions.html" class="active" data-translate-nav="admissions">Admissions</a></li>
+                    <li><a href="calendar.html" data-translate-nav="calendar">Calendar</a></li>
+                    <li><a href="gallery.html" data-translate-nav="gallery">Gallery</a></li>
+                    <li><a href="contact.html" data-translate-nav="contact">Contact</a></li>
+                    <li><a href="portal.html" class="btn-portal" data-translate-nav="portal"><i class="fas fa-user-graduate"></i> Student Portal</a></li>
+                </ul>
+                <div class="nav-right">
+                    <div class="search-container">
+                        <button class="search-toggle" id="searchToggle">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <div class="search-bar" id="searchBar">
+                            <input type="text" placeholder="Search..." data-translate-placeholder="search.placeholder">
+                        </div>
+                    </div>
+                    <div class="lang-toggle">
+                        <button class="lang-btn active" data-lang="en">EN</button>
+                        <button class="lang-btn" data-lang="sw">SW</button>
+                    </div>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="hamburger" id="hamburger">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </div>
+            </div>
+            <img src="logo2.png" alt="Ruhuwiko School Logo" class="nav-logo">
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span> / </span>
+                <span>Admissions</span>
+            </div>
+            <h1>Join Our Community</h1>
+            <p>Begin your journey to academic excellence and personal growth</p>
+        </div>
+    </section>
+
+    <!-- ADMISSIONS CONTENT -->
+    <section class="admissions-content">
+        <div class="container">
+            <div class="admissions-grid">
+                <div class="admissions-info">
+                    <h2>Welcome to Ruhuwiko Secondary School</h2>
+                    <p>Thank you for your interest in joining our prestigious institution. We are committed to providing quality education with military discipline and strong moral values to prepare young women for future leadership roles.</p>
+                    
+                    <ul class="info-list">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Excellence in academic performance with 95% pass rate</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Modern facilities and well-equipped laboratories</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Experienced and dedicated teaching staff</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Comprehensive curriculum with STEM focus</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Safe and secure learning environment</span>
+                        </li>
+                    </ul>
+
+                    <h3>Why Choose Ruhuwiko?</h3>
+                    <p>Our school combines academic excellence with character development, ensuring that students become well-rounded individuals prepared to face the challenges of the modern world while maintaining their cultural heritage and values.</p>
+                </div>
+
+                <div class="admissions-form">
+                    <div class="form-header">
+                        <h3>Application Form</h3>
+                        <p>Fill out the form below to start your application process</p>
+                    </div>
+
+                    <form id="admissionsForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name <span class="required-star">*</span></label>
+                                <input type="text" id="firstName" name="firstName" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name <span class="required-star">*</span></label>
+                                <input type="text" id="lastName" name="lastName" class="form-control" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dateOfBirth">Date of Birth <span class="required-star">*</span></label>
+                            <input type="date" id="dateOfBirth" name="dateOfBirth" class="form-control" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="gender">Gender <span class="required-star">*</span></label>
+                                <select id="gender" name="gender" class="form-control form-select" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="gradeApplying">Grade Applying For <span class="required-star">*</span></label>
+                                <select id="gradeApplying" name="gradeApplying" class="form-control form-select" required>
+                                    <option value="">Select Grade</option>
+                                    <option value="form1">Form I</option>
+                                    <option value="form2">Form II</option>
+                                    <option value="form3">Form III</option>
+                                    <option value="form4">Form IV</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="previousSchool">Previous School <span class="required-star">*</span></label>
+                            <input type="text" id="previousSchool" name="previousSchool" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="parentName">Parent/Guardian Name <span class="required-star">*</span></label>
+                            <input type="text" id="parentName" name="parentName" class="form-control" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="parentPhone">Parent Phone <span class="required-star">*</span></label>
+                                <input type="tel" id="parentPhone" name="parentPhone" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="parentEmail">Parent Email</label>
+                                <input type="email" id="parentEmail" name="parentEmail" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address">Physical Address <span class="required-star">*</span></label>
+                            <input type="text" id="address" name="address" class="form-control" required>
+                        </div>
+
+                        <button type="submit" class="btn-submit">Submit Application</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REQUIREMENTS SECTION -->
+    <section class="requirements-section">
+        <div class="container">
+            <div class="section-title">
+                <span class="subtitle">What You Need</span>
+                <h2>Admission Requirements</h2>
+                <p>Essential documents and qualifications for successful application</p>
+            </div>
+
+            <div class="requirements-grid">
+                <div class="requirement-card">
+                    <div class="requirement-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Academic Requirements</h3>
+                    <p>Completion of primary education with passing grades in core subjects. Minimum age of 13 years for Form I admission.</p>
+                </div>
+
+                <div class="requirement-card">
+                    <div class="requirement-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>Required Documents</h3>
+                    <p>Birth certificate, previous school reports, transfer certificate, and parent/guardian identification documents.</p>
+                </div>
+
+                <div class="requirement-card">
+                    <div class="requirement-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h3>Medical Certificate</h3>
+                    <p>Recent medical certificate showing good health and ability to participate in school activities including physical education.</p>
+                </div>
+
+                <div class="requirement-card">
+                    <div class="requirement-icon">
+                        <i class="fas fa-passport"></i>
+                    </div>
+                    <h3>Passport Photos</h3>
+                    <p>Recent passport-sized photographs (4 copies) for school records and identification purposes.</p>
+                </div>
+
+                <div class="requirement-card">
+                    <div class="requirement-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Parent/Guardian Consent</h3>
+                    <p>Written consent from parent or guardian for enrollment and participation in all school activities.</p>
+                </div>
+
+                <div class="requirement-card">
+                    <div class="requirement-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Character Reference</h3>
+                    <p>Character reference from previous school head or religious leader confirming good conduct and discipline.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADMISSION TIMELINE -->
+    <section class="timeline-section">
+        <div class="container">
+            <div class="section-title">
+                <span class="subtitle">Important Dates</span>
+                <h2>Admission Timeline</h2>
+                <p>Key dates in the admission process for the 2026 academic year</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">January 15 - February 28</div>
+                        <div class="timeline-title">Application Period</div>
+                        <div class="timeline-description">Submission of application forms and required documents</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">March 10-15</div>
+                        <div class="timeline-title">Entrance Examination</div>
+                        <div class="timeline-description">Written examination for shortlisted candidates</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">March 20-25</div>
+                        <div class="timeline-title">Interviews</div>
+                        <div class="timeline-description">Personal interviews with candidates and parents</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">April 5</div>
+                        <div class="timeline-title">Results Announcement</div>
+                        <div class="timeline-description">Publication of successful candidates</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">April 10-20</div>
+                        <div class="timeline-title">Registration & Fee Payment</div>
+                        <div class="timeline-description">Registration and payment of school fees</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">May 1</div>
+                        <div class="timeline-title">Orientation Day</div>
+                        <div class="timeline-description">Student orientation and parent meeting</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEES SECTION -->
+    <section class="fees-section">
+        <div class="container">
+            <div class="section-title">
+                <span class="subtitle">Investment in Education</span>
+                <h2>School Fees Structure</h2>
+                <p>Transparent and competitive fee structure for quality education</p>
+            </div>
+
+            <div class="fees-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fee Category</th>
+                            <th>Form I & II</th>
+                            <th>Form III & IV</th>
+                            <th>Payment Schedule</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Tuition Fees</td>
+                            <td>TZS 800,000</td>
+                            <td>TZS 900,000</td>
+                            <td>Per Term</td>
+                        </tr>
+                        <tr>
+                            <td>Boarding Fees</td>
+                            <td>TZS 600,000</td>
+                            <td>TZS 650,000</td>
+                            <td>Per Term</td>
+                        </tr>
+                        <tr>
+                            <td>Development Fund</td>
+                            <td>TZS 200,000</td>
+                            <td>TZS 200,000</td>
+                            <td>Annually</td>
+                        </tr>
+                        <tr>
+                            <td>Caution Money</td>
+                            <td>TZS 150,000</td>
+                            <td>TZS 150,000</td>
+                            <td>One-time (Refundable)</td>
+                        </tr>
+                        <tr>
+                            <td>Uniform & Supplies</td>
+                            <td>TZS 250,000</td>
+                            <td>TZS 200,000</td>
+                            <td>Annually</td>
+                        </tr>
+                        <tr>
+                            <td>Textbooks & Materials</td>
+                            <td>TZS 180,000</td>
+                            <td>TZS 200,000</td>
+                            <td>Per Term</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="fees-note">
+                <h4>Important Notes:</h4>
+                <p>• All fees are payable in Tanzanian Shillings (TZS)<br>
+                • Fees are subject to review by the school management<br>
+                • Payment plans can be arranged upon request<br>
+                • Additional fees may apply for extracurricular activities and special programs</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Ruhuwiko Secondary School</h4>
+                    <p>A premier secondary school operated by JWTZ, providing quality education with military discipline and strong moral values.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com/ruhuwiko_secondary_school_jwtz" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html"><i class="fas fa-angle-right"></i> About Us</a></li>
+                        <li><a href="academics.html"><i class="fas fa-angle-right"></i> Academics</a></li>
+                        <li><a href="calendar.html"><i class="fas fa-angle-right"></i> Calendar</a></li>
+                        <li><a href="gallery.html"><i class="fas fa-angle-right"></i> Gallery</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Student Handbook</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Academic Calendar</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Exam Results</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> School Rules</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to receive updates and news from our school.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address">
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Ruhuwiko Secondary School. All rights reserved. | Powered by JWTZ</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BACK TO TOP BUTTON -->
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script src="main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            setupAdmissionsForm();
+        });
+
+        function setupAdmissionsForm() {
+            const form = document.getElementById('admissionsForm');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validate form
+                if (validateForm()) {
+                    // Show success message
+                    showNotification('Application submitted successfully! We will contact you soon.', 'success');
+                    
+                    // Reset form
+                    form.reset();
+                }
+            });
+        }
+
+        function validateForm() {
+            const requiredFields = form.querySelectorAll('[required]');
+            let isValid = true;
+
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                    field.classList.add('error');
+                } else {
+                    field.classList.remove('error');
+                }
+            });
+
+            if (!isValid) {
+                showNotification('Please fill in all required fields.', 'error');
+            }
+
+            return isValid;
+        }
+    </script>
+</body>
+</html>

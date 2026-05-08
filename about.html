@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Ruhuwiko Secondary School</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="main.css">
+    <style>
+        /* About page specific styles */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-navy), var(--primary-blue)), url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            text-align: center;
+            color: white;
+        }
+
+        .page-header h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .breadcrumb {
+            font-size: 16px;
+        }
+
+        .breadcrumb a {
+            color: var(--accent-gold);
+            text-decoration: none;
+        }
+
+        .breadcrumb span {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .about-content {
+            padding: 80px 0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+
+        .about-text h2 {
+            font-size: 32px;
+            color: var(--primary-navy);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-gray);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .mission-vision {
+            background: linear-gradient(135deg, var(--off-white) 0%, var(--white) 100%);
+            padding: 80px 0;
+        }
+
+        .mv-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .mv-card {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .mv-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .mv-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary-navy), var(--primary-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            color: white;
+            font-size: 40px;
+        }
+
+        .mv-card h3 {
+            font-size: 28px;
+            color: var(--primary-navy);
+            margin-bottom: 20px;
+        }
+
+        .mv-card p {
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+
+        .values-section {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .value-card {
+            background: var(--off-white);
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .value-card:hover {
+            border-color: var(--primary-navy);
+            transform: translateY(-5px);
+        }
+
+        .value-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--primary-navy);
+            font-size: 30px;
+        }
+
+        .value-card h3 {
+            font-size: 20px;
+            color: var(--primary-navy);
+            margin-bottom: 15px;
+        }
+
+        .value-card p {
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        .leadership-section {
+            padding: 80px 0;
+            background: var(--off-white);
+        }
+
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .leader-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+
+        .leader-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .leader-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .leader-info {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .leader-info h3 {
+            font-size: 22px;
+            color: var(--primary-navy);
+            margin-bottom: 10px;
+        }
+
+        .leader-info p {
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .leader-contact {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .leader-contact a {
+            width: 35px;
+            height: 35px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-navy);
+            transition: var(--transition);
+        }
+
+        .leader-contact a:hover {
+            background: var(--primary-navy);
+            color: white;
+        }
+
+        @media (max-width: 992px) {
+            .about-grid,
+            .mv-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .page-header h1 {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mv-card,
+            .value-card {
+                padding: 30px 20px;
+            }
+
+            .page-header {
+                padding: 80px 0;
+            }
+
+            .page-header h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-phone-alt"></i> +255 25 260 1234</span>
+                <span><i class="fas fa-envelope"></i> info@ruhuwikosec.ac.tz</span>
+                <span><i class="fas fa-map-marker-alt"></i> P.O. Box 448, Songea</span>
+            </div>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://instagram.com/ruhuwiko_secondary_school_jwtz" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN NAVIGATION -->
+    <nav class="main-nav" id="mainNav">
+        <div class="nav-container">
+            <img src="logo.jpg" alt="Ruhuwiko School Logo" class="nav-logo">
+            <div class="nav-center">
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" data-translate-nav="home">Home</a></li>
+                    <li><a href="about.html" class="active" data-translate-nav="about">About</a></li>
+                    <li><a href="academics.html" data-translate-nav="academics">Academics</a></li>
+                    <li><a href="admissions.html" data-translate-nav="admissions">Admissions</a></li>
+                    <li><a href="calendar.html" data-translate-nav="calendar">Calendar</a></li>
+                    <li><a href="gallery.html" data-translate-nav="gallery">Gallery</a></li>
+                    <li><a href="contact.html" data-translate-nav="contact">Contact</a></li>
+                    <li><a href="portal.html" class="btn-portal" data-translate-nav="portal"><i class="fas fa-user-graduate"></i> Student Portal</a></li>
+                </ul>
+                <div class="nav-right">
+                    <div class="search-container">
+                        <button class="search-toggle" id="searchToggle">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <div class="search-bar" id="searchBar">
+                            <input type="text" placeholder="Search..." data-translate-placeholder="search.placeholder">
+                        </div>
+                    </div>
+                    <div class="lang-toggle">
+                        <button class="lang-btn active" data-lang="en">EN</button>
+                        <button class="lang-btn" data-lang="sw">SW</button>
+                    </div>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="hamburger" id="hamburger">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </div>
+            </div>
+            <img src="logo2.png" alt="Ruhuwiko School Logo" class="nav-logo">
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <div class="container">
+            <div class="breadcrumb" data-translate="breadcrumb">
+                <a href="index.html">Home</a>
+                <span> / </span>
+                <span>About</span>
+            </div>
+            <h1 data-translate="title">About Ruhuwiko Secondary School</h1>
+            <p data-translate="subtitle">Excellence in Education with Military Discipline and Strong Moral Values</p>
+        </div>
+    </section>
+
+    <!-- ABOUT CONTENT -->
+    <section class="about-content">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text">
+                    <h2>Shaping Future Leaders Since 1995</h2>
+                    <p>Ruhuwiko Secondary School is  among of 9 schools operated by JWTZ (Jeshi la wananchi wa Tanzania), dedicated to providing quality education with military discipline and strong moral values to Advanced and Ordinary level students in Tanzania.</p>
+                    <p>Our school combines academic excellence with character development, ensuring that our students become well rounded individuals prepared to face the challenges of the modern world while maintaining their cultural heritage and values.</p>
+                    <p>Located in the beautiful town of Songea, Ruvuma Region, we provide a safe and nurturing environment where students can thrive academically, socially, and spiritually.</p>
+                </div>
+                <div class="about-image">
+                    <img src="back.jpg" alt="School Campus">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MISSION & VISION -->
+    <section class="mission-vision">
+        <div class="container">
+            <div class="section-title">
+                <span class="subtitle" data-translate="ourFoundation">Our Foundation</span>
+                <h2 data-translate="mission">Mission & Vision</h2>
+                <p>The core principles that guide our educational philosophy</p>
+            </div>
+            
+            <div class="mv-grid">
+                <div class="mv-card">
+                    <div class="mv-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3 data-translate="mission">Our Mission</h3>
+                    <p data-translate="missionText">To provide quality education that fosters academic excellence, moral integrity, and leadership skills, empowering youth to become responsible citizens and future leaders.</p>
+                </div>
+                
+                <div class="mv-card">
+                    <div class="mv-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3 data-translate="vision">Our Vision</h3>
+                    <p data-translate="visionText">To be a best school in Tanzania, recognized for producing well-educated, disciplined, and morally upright generation who contribute positively to national development.</p>
+                </div>
+            </div>
+        </div>
+    </section> 
+
+    <!-- CORE VALUES -->
+    <section class="values-section">
+        <div class="container">
+            <div class="section-title">
+                <span class="subtitle" data-translate="whatWeStandFor">What We Stand For</span>
+                <h2 data-translate="coreValues">Core Values</h2>
+                <p>The principles that guide everything we do</p>
+            </div>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 data-translate="values.academic">Academic Excellence</h3>
+                    <p>Striving for the highest standards in teaching and learning</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 data-translate="values.discipline">Discipline</h3>
+                    <p>Military discipline that builds character and responsibility</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 data-translate="values.integrity">Integrity</h3>
+                    <p>Honesty and moral uprightness in all our actions</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 data-translate="values.teamwork">Teamwork</h3>
+                    <p>Collaboration and mutual support among students and staff</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3 data-translate="values.respect">Respect</h3>
+                    <p>Respect for self, others, and our environment</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 data-translate="values.innovation">Innovation</h3>
+                    <p>Embracing new ideas and modern teaching methods</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEADERSHIP -->
+    <section class="leadership-section">
+        <div class="container">
+            <div class="section-title">
+                <span class="subtitle" data-translate="meetOurTeam">Meet Our Team</span>
+                <h2 data-translate="leadership">School Leadership</h2>
+                <p data-translate="dedicatedProfessionals">Dedicated professionals committed to your daughter's success</p>
+            </div>
+            
+            <div class="leadership-grid" id="leadershipGrid">
+                <!-- Leadership cards will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Ruhuwiko Secondary School</h4>
+                    <p>A secondary school operated by JWTZ, providing quality education with military discipline and strong moral values.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com/ruhuwiko_secondary_school_jwtz" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="academics.html"><i class="fas fa-angle-right"></i> Academics</a></li>
+                        <li><a href="admissions.html"><i class="fas fa-angle-right"></i> Admissions</a></li>
+                        <li><a href="calendar.html"><i class="fas fa-angle-right"></i> Calendar</a></li>
+                        <li><a href="gallery.html"><i class="fas fa-angle-right"></i> Gallery</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Student Handbook</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Academic Calendar</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Exam Results</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> School Rules</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to receive updates and news from our school.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address">
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Ruhuwiko Secondary School. All rights reserved. | Powered by JWTZ</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BACK TO TOP BUTTON -->
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script src="main.js"></script>
+    <script>
+        // Leadership team data
+        const leadershipTeam = [
+            {
+                name: "Lt Col. Bahame",
+                position: "Headmaster",
+                image: "",
+                email: "headmaster@ruhuwikosec.ac.tz",
+                phone: "+255 25 260 1235"
+            },
+            {
+                name: "Maj. Simba",
+                position: "Second Master",
+                image: "",
+                email: "secondmaster@ruhuwikosec.ac.tz",
+                phone: "+255 25 260 1236"
+            },
+            {
+                name: "Maj. Nginila",
+                position: "Academic Master",
+                image: "",
+                email: "academic@ruhuwikosec.ac.tz",
+                phone: "+255 25 260 1237"
+            },
+            {
+                name: "Maj. Bimbalilwa",
+                position: "Discipline Master",
+                image: "",
+                email: "discipline@ruhuwikosec.ac.tz",
+                phone: "+255 25 260 1238"
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadLeadershipTeam();
+        });
+
+        function loadLeadershipTeam() {
+            const leadershipGrid = document.getElementById('leadershipGrid');
+            
+            leadershipGrid.innerHTML = leadershipTeam.map(member => `
+                <div class="leader-card">
+                    ${member.image ? `<img src="${member.image}" alt="${member.name}" class="leader-image">` : ''}
+                    <div class="leader-info">
+                        <h3>${member.name}</h3>
+                        <p>${member.position}</p>
+                        <div class="leader-contact">
+                            <a href="mailto:${member.email}" title="Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                            <a href="tel:${member.phone}" title="Phone">
+                                <i class="fas fa-phone"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>

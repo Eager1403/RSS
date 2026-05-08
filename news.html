@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News & Updates | Ruhuwiko Secondary School</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="main.css">
+    <style>
+        /* News specific styles */
+        .news-hero {
+            background: linear-gradient(135deg, var(--primary-navy), var(--primary-blue));
+            padding: 80px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .news-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        .news-controls {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: -40px auto 40px;
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            z-index: 10;
+        }
+
+        .controls-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .news-title {
+            font-size: 28px;
+            color: var(--text-dark);
+            margin: 0;
+        }
+
+        .filter-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+
+        .filter-select {
+            padding: 10px 15px;
+            border: 2px solid var(--gray-light);
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary-navy);
+        }
+
+        .search-input {
+            padding: 10px 15px;
+            border: 2px solid var(--gray-light);
+            border-radius: 8px;
+            background: white;
+            font-size: 16px;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-navy);
+        }
+
+        .news-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-navy);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .news-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .news-image {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .news-item:hover .news-image img {
+            transform: scale(1.1);
+        }
+
+        .news-category {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--accent-gold);
+            color: var(--primary-navy);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .news-content {
+            padding: 25px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .news-date {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .news-date i {
+            color: var(--accent-gold);
+        }
+
+        .news-author {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .news-author i {
+            color: var(--primary-navy);
+        }
+
+        .news-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .news-excerpt {
+            color: var(--text-light);
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            flex: 1;
+        }
+
+        .news-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--gray-light);
+        }
+
+        .news-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .news-tag {
+            background: var(--off-white);
+            color: var(--text-dark);
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .news-tag:hover {
+            background: var(--primary-light);
+            color: var(--primary-navy);
+        }
+
+        .read-more {
+            color: var(--primary-navy);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .read-more:hover {
+            color: var(--accent-gold);
+            gap: 12px;
+        }
+
+        .featured-news {
+            background: linear-gradient(135deg, var(--primary-navy), var(--primary-blue));
+            color: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .featured-text h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .featured-text p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .featured-meta {
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .featured-image {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .featured-image img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .load-more {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .load-more-btn {
+            padding: 15px 40px;
+            background: var(--primary-navy);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .load-more-btn:hover {
+            background: var(--primary-blue);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .load-more-btn.loading {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-light);
+        }
+
+        .no-results i {
+            font-size: 48px;
+            color: var(--gray-light);
+            margin-bottom: 20px;
+        }
+
+        .no-results h4 {
+            font-size: 20px;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        /* News modal */
+        .news-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .news-modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--text-dark);
+            transform: rotate(90deg);
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .modal-header {
+            margin-bottom: 20px;
+        }
+
+        .modal-category {
+            display: inline-block;
+            background: var(--accent-gold);
+            color: var(--primary-navy);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .modal-title {
+            font-size: 28px;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .modal-meta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .modal-body {
+            color: var(--text-gray);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .modal-footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--gray-light);
+        }
+
+        .modal-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .modal-share {
+            display: flex;
+            gap: 10px;
+        }
+
+        .share-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: var(--off-white);
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .share-btn:hover {
+            background: var(--primary-navy);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 992px) {
+            .featured-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .news-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+                gap: 20px;
+            }
+
+            .controls-header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 15px;
+            }
+
+            .filter-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .news-container {
+                padding: 0 20px;
+            }
+
+            .news-controls {
+                padding: 20px;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .modal-content {
+                padding: 30px 20px;
+            }
+
+            .featured-text h2 {
+                font-size: 24px;
+            }
+
+            .featured-text p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-phone"></i> +255 23 260 4142</span>
+                <span><i class="fas fa-envelope"></i> info@ruhuwiko.sc.tz</span>
+                <span><i class="fas fa-map-marker-alt"></i> Songea, Ruvuma</span>
+            </div>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN NAVIGATION -->
+    <nav class="main-nav" id="mainNav">
+        <div class="nav-container">
+            <img src="logo.jpg" alt="Ruhuwiko School Logo" class="nav-logo">
+            <div class="nav-center">
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" data-translate-nav="home">Home</a></li>
+                    <li><a href="about.html" data-translate-nav="about">About</a></li>
+                    <li><a href="academics.html" data-translate-nav="academics">Academics</a></li>
+                    <li><a href="admissions.html" data-translate-nav="admissions">Admissions</a></li>
+                    <li><a href="calendar.html" data-translate-nav="calendar">Calendar</a></li>
+                    <li><a href="gallery.html" data-translate-nav="gallery">Gallery</a></li>
+                    <li><a href="contact.html" data-translate-nav="contact">Contact</a></li>
+                    <li><a href="portal.html" class="btn-portal" data-translate-nav="portal"><i class="fas fa-user-graduate"></i> Student Portal</a></li>
+                </ul>
+                <div class="nav-right">
+                    <div class="search-container">
+                        <button class="search-toggle" id="searchToggle">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <div class="search-bar" id="searchBar">
+                            <input type="text" placeholder="Search..." data-translate-placeholder="search.placeholder">
+                        </div>
+                    </div>
+                    <div class="lang-toggle">
+                        <button class="lang-btn active" data-lang="en">EN</button>
+                        <button class="lang-btn" data-lang="sw">SW</button>
+                    </div>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="hamburger" id="hamburger">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </div>
+            </div>
+            <img src="logo2.png" alt="Ruhuwiko School Logo" class="nav-logo">
+        </div>
+    </nav>
+
+    <!-- NEWS HERO -->
+    <section class="news-hero">
+        <div class="container">
+            <h1>News & Updates</h1>
+            <p>Stay informed about the latest happenings at Ruhuwiko Secondary School</p>
+        </div>
+    </section>
+
+    <!-- NEWS CONTROLS -->
+    <div class="news-container">
+        <div class="news-controls">
+            <div class="controls-header">
+                <h2 class="news-title">School News</h2>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-group">
+                    <label for="categoryFilter">Category</label>
+                    <select class="filter-select" id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <option value="academic">Academic</option>
+                        <option value="sports">Sports</option>
+                        <option value="cultural">Cultural</option>
+                        <option value="events">School Events</option>
+                        <option value="achievements">Achievements</option>
+                        <option value="announcements">Announcements</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="yearFilter">Year</label>
+                    <select class="filter-select" id="yearFilter">
+                        <option value="all">All Years</option>
+                        <option value="2026">2026</option>
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="sortFilter">Sort By</label>
+                    <select class="filter-select" id="sortFilter">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="popular">Most Popular</option>
+                        <option value="title">Title A-Z</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="searchFilter">Search</label>
+                    <input type="text" class="search-input" id="searchFilter" placeholder="Search news...">
+                </div>
+            </div>
+        </div>
+
+        <!-- NEWS STATS -->
+        <div class="news-stats">
+            <div class="stat-item">
+                <div class="stat-number" id="totalArticles">0</div>
+                <div class="stat-label">Articles</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="totalCategories">0</div>
+                <div class="stat-label">Categories</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="totalViews">0</div>
+                <div class="stat-label">Total Views</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="totalComments">0</div>
+                <div class="stat-label">Comments</div>
+            </div>
+        </div>
+
+        <!-- FEATURED NEWS -->
+        <div class="featured-news" id="featuredNews">
+            <div class="featured-content">
+                <div class="featured-text">
+                    <h2 id="featuredTitle">Featured Story</h2>
+                    <p id="featuredExcerpt">Loading featured news...</p>
+                    <div class="featured-meta">
+                        <span><i class="fas fa-calendar"></i> <span id="featuredDate">Loading...</span></span>
+                        <span><i class="fas fa-user"></i> <span id="featuredAuthor">Loading...</span></span>
+                        <span><i class="fas fa-eye"></i> <span id="featuredViews">0</span> views</span>
+                    </div>
+                </div>
+                <div class="featured-image">
+                    <img id="featuredImage" src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Featured news">
+                </div>
+            </div>
+        </div>
+
+        <!-- NEWS GRID -->
+        <div class="news-grid" id="newsGrid">
+            <!-- News items will be populated by JavaScript -->
+        </div>
+
+        <!-- LOAD MORE -->
+        <div class="load-more">
+            <button class="load-more-btn" id="loadMoreBtn">Load More Articles</button>
+        </div>
+
+        <!-- NO RESULTS -->
+        <div class="no-results" id="noResults" style="display: none;">
+            <i class="fas fa-newspaper"></i>
+            <h4>No articles found</h4>
+            <p>Try adjusting your filters or search criteria</p>
+        </div>
+    </div>
+
+    <!-- NEWS MODAL -->
+    <div class="news-modal" id="newsModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <img class="modal-image" id="modalImage" src="" alt="">
+            <div class="modal-header">
+                <span class="modal-category" id="modalCategory">Category</span>
+                <h2 class="modal-title" id="modalTitle">Article Title</h2>
+                <div class="modal-meta">
+                    <span><i class="fas fa-calendar"></i> <span id="modalDate">Date</span></span>
+                    <span><i class="fas fa-user"></i> <span id="modalAuthor">Author</span></span>
+                    <span><i class="fas fa-eye"></i> <span id="modalViews">0</span> views</span>
+                </div>
+            </div>
+            <div class="modal-body" id="modalBody">
+                Article content will appear here...
+            </div>
+            <div class="modal-footer">
+                <div class="modal-tags" id="modalTags">
+                    <!-- Tags will be populated by JavaScript -->
+                </div>
+                <div class="modal-share">
+                    <button class="share-btn" title="Share on Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </button>
+                    <button class="share-btn" title="Share on Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </button>
+                    <button class="share-btn" title="Share on WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </button>
+                    <button class="share-btn" title="Copy link">
+                        <i class="fas fa-link"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Ruhuwiko Secondary School</h4>
+                    <p>A premier girls' secondary school operated by JWTZ, providing quality education with military discipline and strong moral values.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html"><i class="fas fa-angle-right"></i> About Us</a></li>
+                        <li><a href="academics.html"><i class="fas fa-angle-right"></i> Academics</a></li>
+                        <li><a href="admissions.html"><i class="fas fa-angle-right"></i> Admissions</a></li>
+                        <li><a href="calendar.html"><i class="fas fa-angle-right"></i> Calendar</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Student Handbook</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Academic Calendar</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Exam Results</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> School Rules</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to receive updates and news from our school.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address">
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Ruhuwiko Secondary School. All rights reserved. | Powered by JWTZ</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BACK TO TOP BUTTON -->
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script src="main.js"></script>
+    <script>
+        // News specific JavaScript
+        let filteredNews = [];
+        let currentPage = 1;
+        let articlesPerPage = 9;
+
+        // Sample news data
+        const newsArticles = [
+            {
+                id: 1,
+                title: "Ruhuwiko Students Excel in National Examinations",
+                excerpt: "Our students have achieved outstanding results in the recent national examinations, with 95% pass rate and several students scoring division one.",
+                content: "Ruhuwiko Secondary School is proud to announce exceptional performance in the recent national examinations. Our students have demonstrated academic excellence with a remarkable 95% pass rate. Several students have achieved division one, showcasing the quality of education provided at our institution.",
+                category: "achievements",
+                author: "Academic Office",
+                date: "2026-01-15",
+                views: 1250,
+                comments: 45,
+                image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                tags: ["examinations", "academic", "achievement", "success"],
+                featured: true
+            },
+            {
+                id: 2,
+                title: "Annual Sports Day Celebrated with Great Enthusiasm",
+                excerpt: "The school's annual sports day brought together students, teachers, and parents for a day of exciting competitions and sportsmanship.",
+                content: "The annual sports day was a resounding success, featuring various athletic competitions including track and field events, ball games, and relay races. Students demonstrated exceptional sportsmanship and teamwork throughout the day.",
+                category: "sports",
+                author: "Sports Department",
+                date: "2026-01-10",
+                views: 890,
+                comments: 23,
+                image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                tags: ["sports", "competition", "athletics", "teamwork"]
+            },
+            {
+                id: 3,
+                title: "New Science Laboratory Commissioned",
+                excerpt: "The school has commissioned a state-of-the-art science laboratory to enhance practical learning experiences for our students.",
+                content: "Our new science laboratory is equipped with modern equipment and facilities to provide hands-on learning experiences in physics, chemistry, and biology. This investment in STEM education will greatly benefit our students' practical understanding.",
+                category: "academic",
+                author: "Administration",
+                date: "2026-01-08",
+                views: 756,
+                comments: 18,
+                image: "https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                tags: ["facilities", "science", "laboratory", "STEM"]
+            },
+            {
+                id: 4,
+                title: "Cultural Festival Showcases Student Talent",
+                excerpt: "The annual cultural festival celebrated our diverse heritage through music, dance, drama, and art performances by talented students.",
+                content: "This year's cultural festival was a spectacular display of student talent and creativity. Performances included traditional dances, musical presentations, drama skits, and art exhibitions that highlighted our rich cultural heritage.",
+                category: "cultural",
+                author: "Cultural Committee",
+                date: "2026-01-05",
+                views: 1120,
+                comments: 67,
+                image: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5bc?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                tags: ["culture", "festival", "talent", "performance"]
+            },
+            {
+                id: 5,
+                title: "Form I Orientation Program Successful",
+                excerpt: "New Form I students successfully completed their orientation program, preparing them for their secondary school journey.",
+                content: "The orientation program for new Form I students was highly successful, helping them acclimate to the school environment, understand school rules, and meet their teachers and classmates.",
+                category: "events",
+                author: "Student Affairs",
+                date: "2026-01-03",
+                views: 645,
+                comments: 12,
+                image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                tags: ["orientation", "new students", "Form I", "welcome"]
+            },
+            {
+                id: 6,
+                title: "School Receives Educational Excellence Award",
+                excerpt: "Ruhuwiko Secondary School has been recognized with the Regional Educational Excellence Award for outstanding academic performance.",
+                content: "We are honored to receive the Regional Educational Excellence Award, recognizing our commitment to quality education, student development, and community service.",
+                category: "achievements",
+                author: "School Administration",
+                date: "2025-12-20",
+                views: 1580,
+                comments: 89,
+                image: "https://images.unsplash.com/photo-1584994638145-7e5e4b8b8f2?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                tags: ["award", "excellence", "recognition", "achievement"]
+            },
+            {
+                id: 7,
+                title: "Inter-House Debate Competition Finals",
+                excerpt: "The finals of the inter-house debate competition showcased exceptional public speaking skills and critical thinking among students.",
+                content: "The debate competition finals were intense and intellectually stimulating, with students demonstrating excellent research skills, persuasive arguments, and confident public speaking abilities.",
+                category: "academic",
+                author: "Academic Department",
+                date: "2025-12-15",
+                views: 520,
+                comments: 34,
+                image: "https://images.unsplash.com/photo-1584994638145-7e5e4b8b8f2?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                tags: ["debate", "competition", "public speaking", "academic"]
+            },
+            {
+                id: 8,
+                title: "Community Service Initiative Launched",
+                excerpt: "Students and staff participated in a community service initiative, demonstrating our commitment to social responsibility.",
+                content: "Our community service program involved environmental cleanup, health awareness campaigns, and support for local community projects, teaching students the importance of giving back.",
+                category: "events",
+                author: "Community Service Club",
+                date: "2025-12-10",
+                views: 780,
+                comments: 45,
+                image: "https://images.unsplash.com/photo-1559027867-2440cb5b73f5?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                tags: ["community service", "social responsibility", "volunteering", "initiative"]
+            },
+            {
+                id: 9,
+                title: "New Library and Resource Center Opens",
+                excerpt: "The school has opened a new library and resource center, providing students with access to thousands of books and digital resources.",
+                content: "Our new library features a comprehensive collection of educational materials, study spaces, computer facilities, and access to digital learning resources to support student research and learning.",
+                category: "academic",
+                author: "Library Department",
+                date: "2025-12-05",
+                views: 920,
+                comments: 28,
+                image: "https://images.unsplash.com/photo-1568665765103-6646c77c1d9b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                tags: ["library", "resources", "books", "digital learning"]
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeNews();
+            setupEventListeners();
+        });
+
+        function initializeNews() {
+            loadNews();
+            updateStats();
+        }
+
+        function setupEventListeners() {
+            // Filters
+            document.getElementById('categoryFilter').addEventListener('change', applyFilters);
+            document.getElementById('yearFilter').addEventListener('change', applyFilters);
+            document.getElementById('sortFilter').addEventListener('change', applyFilters);
+            document.getElementById('searchFilter').addEventListener('input', debounce(applyFilters, 300));
+
+            // Modal
+            document.getElementById('modalClose').addEventListener('click', closeModal);
+            document.getElementById('newsModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+
+            // Load more
+            document.getElementById('loadMoreBtn').addEventListener('click', loadMoreArticles);
+        }
+
+        function loadNews() {
+            filteredNews = [...newsArticles];
+            displayNews();
+            loadFeaturedNews();
+        }
+
+        function applyFilters() {
+            const category = document.getElementById('categoryFilter').value;
+            const year = document.getElementById('yearFilter').value;
+            const sort = document.getElementById('sortFilter').value;
+            const search = document.getElementById('searchFilter').value.toLowerCase();
+
+            // Filter articles
+            filteredNews = newsArticles.filter(article => {
+                const categoryMatch = category === 'all' || article.category === category;
+                const yearMatch = year === 'all' || article.date.startsWith(year);
+                const searchMatch = !search || 
+                    article.title.toLowerCase().includes(search) || 
+                    article.excerpt.toLowerCase().includes(search) ||
+                    article.content.toLowerCase().includes(search);
+                
+                return categoryMatch && yearMatch && searchMatch;
+            });
+
+            // Sort articles
+            switch (sort) {
+                case 'newest':
+                    filteredNews.sort((a, b) => new Date(b.date) - new Date(a.date));
+                    break;
+                case 'oldest':
+                    filteredNews.sort((a, b) => new Date(a.date) - new Date(b.date));
+                    break;
+                case 'popular':
+                    filteredNews.sort((a, b) => b.views - a.views);
+                    break;
+                case 'title':
+                    filteredNews.sort((a, b) => a.title.localeCompare(b.title));
+                    break;
+            }
+
+            currentPage = 1;
+            displayNews();
+        }
+
+        function displayNews() {
+            const newsGrid = document.getElementById('newsGrid');
+            const noResults = document.getElementById('noResults');
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+
+            if (filteredNews.length === 0) {
+                newsGrid.style.display = 'none';
+                noResults.style.display = 'block';
+                loadMoreBtn.style.display = 'none';
+                return;
+            }
+
+            newsGrid.style.display = 'grid';
+            noResults.style.display = 'none';
+
+            const startIndex = 0;
+            const endIndex = currentPage * articlesPerPage;
+            const articlesToShow = filteredNews.slice(startIndex, endIndex);
+
+            newsGrid.innerHTML = articlesToShow.map(article => `
+                <div class="news-item" onclick="openArticle(${article.id})">
+                    <div class="news-image">
+                        <img src="${article.image}" alt="${article.title}" loading="lazy">
+                        <span class="news-category">${article.category}</span>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <div class="news-date">
+                                <i class="fas fa-calendar"></i>
+                                ${new Date(article.date).toLocaleDateString()}
+                            </div>
+                            <div class="news-author">
+                                <i class="fas fa-user"></i>
+                                ${article.author}
+                            </div>
+                        </div>
+                        <h3 class="news-title">${article.title}</h3>
+                        <p class="news-excerpt">${article.excerpt}</p>
+                        <div class="news-footer">
+                            <div class="news-tags">
+                                ${article.tags.slice(0, 3).map(tag => `<span class="news-tag">${tag}</span>`).join('')}
+                            </div>
+                            <a href="#" class="read-more" onclick="event.stopPropagation(); openArticle(${article.id})">
+                                Read More <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Show/hide load more button
+            if (endIndex < filteredNews.length) {
+                loadMoreBtn.style.display = 'inline-block';
+                loadMoreBtn.textContent = `Load More (${filteredNews.length - endIndex} remaining)`;
+            } else {
+                loadMoreBtn.style.display = 'none';
+            }
+
+            updateStats();
+        }
+
+        function loadFeaturedNews() {
+            const featuredArticle = newsArticles.find(article => article.featured);
+            if (featuredArticle) {
+                document.getElementById('featuredTitle').textContent = featuredArticle.title;
+                document.getElementById('featuredExcerpt').textContent = featuredArticle.excerpt;
+                document.getElementById('featuredDate').textContent = new Date(featuredArticle.date).toLocaleDateString();
+                document.getElementById('featuredAuthor').textContent = featuredArticle.author;
+                document.getElementById('featuredViews').textContent = featuredArticle.views.toLocaleString();
+                document.getElementById('featuredImage').src = featuredArticle.image;
+            }
+        }
+
+        function updateStats() {
+            const categories = [...new Set(newsArticles.map(article => article.category))];
+            const totalViews = newsArticles.reduce((sum, article) => sum + article.views, 0);
+            const totalComments = newsArticles.reduce((sum, article) => sum + article.comments, 0);
+
+            document.getElementById('totalArticles').textContent = filteredNews.length;
+            document.getElementById('totalCategories').textContent = categories.length;
+            document.getElementById('totalViews').textContent = totalViews.toLocaleString();
+            document.getElementById('totalComments').textContent = totalComments.toLocaleString();
+        }
+
+        function openArticle(articleId) {
+            const article = newsArticles.find(a => a.id === articleId);
+            if (!article) return;
+
+            document.getElementById('modalImage').src = article.image;
+            document.getElementById('modalCategory').textContent = article.category;
+            document.getElementById('modalTitle').textContent = article.title;
+            document.getElementById('modalDate').textContent = new Date(article.date).toLocaleDateString();
+            document.getElementById('modalAuthor').textContent = article.author;
+            document.getElementById('modalViews').textContent = article.views.toLocaleString();
+            document.getElementById('modalBody').innerHTML = `<p>${article.content}</p>`;
+            
+            const modalTags = document.getElementById('modalTags');
+            modalTags.innerHTML = article.tags.map(tag => `<span class="news-tag">${tag}</span>`).join('');
+
+            document.getElementById('newsModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('newsModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function loadMoreArticles() {
+            currentPage++;
+            const newsGrid = document.getElementById('newsGrid');
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+
+            const startIndex = (currentPage - 1) * articlesPerPage;
+            const endIndex = currentPage * articlesPerPage;
+            const articlesToShow = filteredNews.slice(startIndex, endIndex);
+
+            const newArticles = articlesToShow.map(article => `
+                <div class="news-item" onclick="openArticle(${article.id})">
+                    <div class="news-image">
+                        <img src="${article.image}" alt="${article.title}" loading="lazy">
+                        <span class="news-category">${article.category}</span>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <div class="news-date">
+                                <i class="fas fa-calendar"></i>
+                                ${new Date(article.date).toLocaleDateString()}
+                            </div>
+                            <div class="news-author">
+                                <i class="fas fa-user"></i>
+                                ${article.author}
+                            </div>
+                        </div>
+                        <h3 class="news-title">${article.title}</h3>
+                        <p class="news-excerpt">${article.excerpt}</p>
+                        <div class="news-footer">
+                            <div class="news-tags">
+                                ${article.tags.slice(0, 3).map(tag => `<span class="news-tag">${tag}</span>`).join('')}
+                            </div>
+                            <a href="#" class="read-more" onclick="event.stopPropagation(); openArticle(${article.id})">
+                                Read More <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            newsGrid.insertAdjacentHTML('beforeend', newArticles);
+
+            // Update load more button
+            if (endIndex >= filteredNews.length) {
+                loadMoreBtn.style.display = 'none';
+            } else {
+                loadMoreBtn.textContent = `Load More (${filteredNews.length - endIndex} remaining)`;
+            }
+        }
+
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+    </script>
+</body>
+</html>

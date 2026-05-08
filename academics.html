@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academics | Ruhuwiko Secondary School</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="main.css">
+    <style>
+        /* Academics page specific styles */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-navy), var(--primary-blue)), url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            text-align: center;
+            color: white;
+        }
+
+        .page-header h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .breadcrumb {
+            font-size: 16px;
+        }
+
+        .breadcrumb a {
+            color: var(--accent-gold);
+            text-decoration: none;
+        }
+
+        .breadcrumb span {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .curriculum-section {
+            padding: 80px 0;
+        }
+
+        .curriculum-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 15px 30px;
+            background: var(--off-white);
+            border: 2px solid var(--gray-light);
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-dark);
+        }
+
+        .tab-btn.active {
+            background: var(--primary-navy);
+            color: white;
+            border-color: var(--primary-navy);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .tab-btn:hover:not(.active) {
+            border-color: var(--primary-navy);
+            color: var(--primary-navy);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .curriculum-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .subject-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary-navy);
+        }
+
+        .subject-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: var(--primary-navy);
+            font-size: 24px;
+        }
+
+        .subject-card h3 {
+            font-size: 20px;
+            color: var(--primary-navy);
+            margin-bottom: 15px;
+        }
+
+        .subject-card p {
+            color: var(--text-gray);
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .subject-levels {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .level-badge {
+            background: var(--primary-light);
+            color: var(--primary-navy);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .departments-section {
+            padding: 80px 0;
+            background: var(--off-white);
+        }
+
+        .departments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .department-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+        }
+
+        .department-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .department-header {
+            background: linear-gradient(135deg, var(--primary-navy), var(--primary-blue));
+            padding: 0;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .department-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .department-header h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            padding: 20px 30px 0;
+        }
+
+        .department-header p {
+            padding: 0 30px 20px;
+        }
+
+        .department-content {
+            padding: 30px;
+        }
+
+        .department-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .department-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--gray-light);
+            color: var(--text-gray);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .department-list li:last-child {
+            border-bottom: none;
+        }
+
+        .department-list li i {
+            color: var(--accent-gold);
+            width: 20px;
+        }
+
+        .facilities-section {
+            padding: 80px 0;
+        }
+
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .facility-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+
+        .facility-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .facility-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--primary-navy);
+            font-size: 32px;
+        }
+
+        .facility-card h3 {
+            font-size: 18px;
+            color: var(--primary-navy);
+            margin-bottom: 15px;
+        }
+
+        .facility-card p {
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        .achievements-section {
+            padding: 80px 0;
+            background: var(--off-white);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary-navy);
+            margin-bottom: 15px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: var(--text-gray);
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .page-header {
+                padding: 80px 0;
+            }
+
+            .page-header h1 {
+                font-size: 32px;
+            }
+
+            .curriculum-tabs {
+                gap: 10px;
+            }
+
+            .tab-btn {
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+
+            .stat-number {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-phone-alt"></i> +255 25 260 1234</span>
+                <span><i class="fas fa-envelope"></i> info@ruhuwikosec.ac.tz</span>
+                <span><i class="fas fa-map-marker-alt"></i> P.O. Box 448, Songea</span>
+            </div>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://instagram.com/ruhuwiko_secondary_school_jwtz" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN NAVIGATION -->
+    <nav class="main-nav" id="mainNav">
+        <div class="nav-container">
+            <img src="logo.jpg" alt="Ruhuwiko School Logo" class="nav-logo">
+            <div class="nav-center">
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" data-translate-nav="home">Home</a></li>
+                    <li><a href="about.html" data-translate-nav="about">About</a></li>
+                    <li><a href="academics.html" class="active" data-translate-nav="academics">Academics</a></li>
+                    <li><a href="admissions.html" data-translate-nav="admissions">Admissions</a></li>
+                    <li><a href="calendar.html" data-translate-nav="calendar">Calendar</a></li>
+                    <li><a href="gallery.html" data-translate-nav="gallery">Gallery</a></li>
+                    <li><a href="contact.html" data-translate-nav="contact">Contact</a></li>
+                    <li><a href="portal.html" class="btn-portal" data-translate-nav="portal"><i class="fas fa-user-graduate"></i> Student Portal</a></li>
+                </ul>
+                <div class="nav-right">
+                    <div class="search-container">
+                        <button class="search-toggle" id="searchToggle">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <div class="search-bar" id="searchBar">
+                            <input type="text" placeholder="Search..." data-translate-placeholder="search.placeholder">
+                        </div>
+                    </div>
+                    <div class="lang-toggle">
+                        <button class="lang-btn active" data-lang="en">EN</button>
+                        <button class="lang-btn" data-lang="sw">SW</button>
+                    </div>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="hamburger" id="hamburger">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </div>
+            </div>
+            <img src="logo2.png" alt="Ruhuwiko School Logo" class="nav-logo">
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span> / </span>
+                <span>Academics</span>
+            </div>
+            <h1>Academic Excellence</h1>
+            <p>Comprehensive curriculum designed to prepare students for success in higher education and beyond</p>
+        </div>
+    </section>
+
+    <!-- CURRICULUM SECTION -->
+    <section class="curriculum-section">
+        <div class="container">
+            <div class="section-title">
+                <span class="subtitle">Our Programs</span>
+                <h2>Curriculum Overview</h2>
+                <p>Explore our comprehensive academic programs designed for excellence</p>
+            </div>
+
+            <div class="curriculum-tabs">
+                <button class="tab-btn active" data-tab="core">Core Subjects</button>
+                <button class="tab-btn" data-tab="sciences">Sciences</button>
+                <button class="tab-btn" data-tab="arts">Arts & Humanities</button>
+                <button class="tab-btn" data-tab="languages">Languages</button>
+                <button class="tab-btn" data-tab="technical">Technical</button>
+            </div>
+
+            <div class="tab-content active" id="core">
+                <div class="curriculum-grid">
+                    <div class="subject-card">
+                        <div class="subject-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <h3>Mathematics</h3>
+                        <p>Comprehensive mathematics education covering arithmetic, algebra, geometry, and advanced mathematical concepts.</p>
+                        <div class="subject-levels">
+                            <span class="level-badge">Form I-IV</span>
+                            <span class="level-badge">Advanced</span>
+                        </div>
+                    </div>
+
+                    <div class="subject-card">
+                        <div class="subject-icon">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <h3>English Language</h3>
+                        <p>English language proficiency including grammar, composition, literature, and communication skills.</p>
+                        <div class="subject-levels">
+                            <span class="level-badge">Form I-IV</span>
+                            <span class="level-badge">Core</span>
+                        </div>
+                    </div>
+
+                    <div class="subject-card">
+                        <div class="subject-icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <h3>History</h3>
+                        <p>Tanzanian and world history, focusing on African heritage, independence movements, and global developments.</p>
+                        <div class="subject-levels">
+                            <span class="level-badge">Form I-IV</span>
+                            <span class="level-badge">Core</span>
+                        </div>
+                    </div>
+
+                    <div class="subject-card">
+                        <div class="subject-icon">
+                            <i class="fas fa-globe-africa"></i>
+                        </div>
+                        <h3>Geography</h3>
+                        <p>Physical and human geography, environmental studies, and Tanzanian regional development.</p>
+                        <div class="subject-levels">
+                            <span class="level-badge">Form I-IV</span>
+                            <span class="level-badge">Core</span>
+                        </div>
+                    </div>
+
+                    <div class="subject-card">
+                        <div class="subject-icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <h3>Civics</h3>
+                        <p>Civic education, government structure, democratic principles, and responsible citizenship.</p>
+                        <div class="subject-levels">
+                            <span class="level-badge">Form I-IV</span>
+                            <span class="level-badge">Core</span>
+                        </div>
+                    </div>
+
+                    <div class="subject-card">
+                        <div class="subject-icon">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                        <h3>Physical Education</h3>
+                        <p>Physical fitness, sports education, health awareness, and team sports activities.</p>
+                        <div class="subject-levels">
+                            <span class="level-badge">Form I-IV</span>
+                            <span class="level-badge">Core</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="sciences">
+                <div class="curriculum-grid">
+                    <div class="subject-card">
+                        <div class="subject-icon">
+                            <i class="fas fa-atom"></i>
+                        </div>
+                        <h3>Physics</h3>
+                        <p>Classical and modern physics, mechanics, electricity, magnetism, and practical applications.</p>
+                        <div class="subject-levels">
+                            <span class="level-badge">Form III-IV</span>
+                            <span class="level-badge">Advanced</span>
+                        </div>
+                    </div>
+
+                    <div class="subject-card">
+                        <div class="subject-icon">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <h3>Chemistry</h3>
+                        <p>Organic and inorganic chemistry, chemical reactions, laboratory techniques, and industrial applications.</p>
+                        <div class="subject-levels">
+                            <span class="level-badge">Form III-IV</span>
+                            <span class="level-badge">Advanced</span>
+                        </div>
+                    </div>
+
+                    <div class="subject-card">
+                        <div class="subject-icon">
+                            <i class="fas fa-dna"></i>
+                        </div>
+                        <h3>Biology</h3>
+                        <p>Life sciences, human biology, botany, zoology, ecology, and environmental science.</p>
+                        <div class="subject-levels">
+                            <span class="level-badge">Form III-IV</span>
+                            <span class="level-badge">Advanced</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="arts">
+                <div class="curriculum-grid">
+                    <div class="subject-card">
+                        <div class="subject-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3>Literature in English</h3>
+                        <p>English literature, literary analysis, creative writing, and critical thinking skills.</p>
+                        <div class="subject-levels">
+                            <span class="level-badge">Form III-IV</span>
+                            <span class="level-badge">Advanced</span>
+                        </div>
+                    </div>
+
+                    <div class="subject-card">
+                        <div class="subject-icon">
+                            <i class="fas fa-theater-masks"></i>
+                        </div>
+                        <h3>History</h3>
+                        <p>Advanced historical studies, research methods, and historical analysis.</p>
+                        <div class="subject-levels">
+                            <span class="level-badge">Form III-IV</span>
+                            <span class="level-badge">Advanced</span>
+                        </div>
+                    </div>
+
+                    <div class="subject-card">
+                        <div class="subject-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h3>Geography</h3>
+                        <p>Advanced geographical studies, environmental management, and spatial analysis.</p>
+                        <div class="subject-levels">
+                            <span class="level-badge">Form III-IV</span>
+                            <span class="level-badge">Advanced</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="languages">
+                <div class="curriculum-grid">
+                    <div class="subject-card">
+                        <div class="subject-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3>Kiswahili</h3>
+                        <p>Swahili language, literature, grammar, and cultural studies.</p>
+                        <div class="subject-levels">
+                            <span class="level-badge">Form I-IV</span>
+                            <span class="level-badge">Core</span>
+                        </div>
+                    </div>
+
+                   <div class="subject-card">
+                        <div class="subject-icon">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <h3>English Language</h3>
+                        <p>English language proficiency including grammar, composition, literature, and communication skills.</p>
+                        <div class="subject-levels">
+                            <span class="level-badge">Form I-IV</span>
+                            <span class="level-badge">Core</span>
+                        </div>
+                    </div>
+
+                  
+                </div>
+            </div>
+
+            <div class="tab-content" id="technical">
+                <div class="curriculum-grid">
+                    <div class="subject-card">
+                        <div class="subject-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3>Computer Studies</h3>
+                        <p>Computer fundamentals, programming, digital literacy, and information technology.</p>
+                        <div class="subject-levels">
+                            <span class="level-badge">Form I-IV</span>
+                            <span class="level-badge">Optional</span>
+                        </div>
+                    </div>
+
+                    <div class="subject-card">
+                        <div class="subject-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3>Art & Design</h3>
+                        <p>Creative arts, design principles, drawing, painting, and artistic expression.</p>
+                        <div class="subject-levels">
+                            <span class="level-badge">Form I-II</span>
+                            <span class="level-badge">Optional</span>
+                        </div>
+                    </div>
+
+                    <div class="subject-card">
+                        <div class="subject-icon">
+                            <i class="fas fa-music"></i>
+                        </div>
+                        <h3>Music</h3>
+                        <p>Music theory, instrumental training, vocal performance, and cultural music appreciation.</p>
+                        <div class="subject-levels">
+                            <span class="level-badge">Form I-II</span>
+                            <span class="level-badge">Optional</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPARTMENTS SECTION -->
+    <section class="departments-section">
+        <div class="container">
+            <div class="section-title">
+                <span class="subtitle">Academic Structure</span>
+                <h2>Departments</h2>
+                <p>Our academic departments ensure excellence in specialized areas</p>
+            </div>
+
+            <div class="departments-grid">
+                <div class="department-card">
+                    <div class="department-header">
+                        <img src="science.jpg" alt="Science Department" class="department-img">
+                        <h3>Science Department</h3>
+                        <p>Excellence in STEM Education</p>
+                    </div>
+                    <div class="department-content">
+                        <ul class="department-list">
+                            <li><i class="fas fa-check"></i> Physics Laboratory</li>
+                            <li><i class="fas fa-check"></i> Chemistry Laboratory</li>
+                            <li><i class="fas fa-check"></i> Biology Laboratory</li>
+                            <li><i class="fas fa-check"></i> Science Club</li>
+                   
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="department-card">
+                    <div class="department-header">
+                        <img src="human.jpg" alt="Humanities Department" class="department-img">
+                        <h3>Humanities Department</h3>
+                        <p>Critical Thinking & Cultural Awareness</p>
+                    </div>
+                    <div class="department-content">
+                        <ul class="department-list">
+                            <li><i class="fas fa-check"></i> Literature Studies</li>
+                            <li><i class="fas fa-check"></i> Historical Research</li>
+                            <li><i class="fas fa-check"></i> Geography Studies</li>
+                            <li><i class="fas fa-check"></i> Civic Education</li>
+                            <li><i class="fas fa-check"></i> Debate Club</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="department-card">
+                    <div class="department-header">
+                        <img src="math.jpg" alt="Mathematics Department" class="department-img">
+                        <h3>Mathematics Department</h3>
+                        <p>Problem Solving & Analytical Skills</p>
+                    </div>
+                    <div class="department-content">
+                        <ul class="department-list">
+                            <li><i class="fas fa-check"></i> Pure Mathematics</li>
+                            <li><i class="fas fa-check"></i> Applied Mathematics</li>
+                            <li><i class="fas fa-check"></i> Statistics</li>
+            
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="department-card">
+                    <div class="department-header">
+                        <img src="lang.jpg" alt="Language Department" class="department-img">
+                        <h3>Language Department</h3>
+                        <p>Communication & Cultural Understanding</p>
+                    </div>
+                    <div class="department-content">
+                        <ul class="department-list">
+                            <li><i class="fas fa-check"></i> English Language</li>
+                            <li><i class="fas fa-check"></i> Kiswahili</li>
+                            <li><i class="fas fa-check"></i> Creative Writing</li>
+                            <li><i class="fas fa-check"></i> Public Speaking</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FACILITIES SECTION -->
+    <section class="facilities-section">
+        <div class="container">
+            <div class="section-title">
+                <span class="subtitle">Learning Environment</span>
+                <h2>Academic Facilities</h2>
+                <p>State-of-the-art facilities to support learning and research</p>
+            </div>
+
+            <div class="facilities-grid">
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <h3>Science Laboratories</h3>
+                    <p>Modern, well-equipped labs for physics, chemistry, and biology experiments and research.</p>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <h3>Library & Resource Center</h3>
+                    <p>Extensive collection of books, digital resources, and quiet study spaces for academic excellence.</p>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <h3>Computer Lab</h3>
+                    <p>Modern computer facilities with internet access for digital literacy and technical skills development.</p>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3>Smart Classrooms</h3>
+                    <p>Technology-enabled classrooms with interactive whiteboards and multimedia learning tools.</p>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Sports Facilities</h3>
+                    <p>Comprehensive sports infrastructure including fields, courts, and equipment for physical education.</p>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-theater-masks"></i>
+                    </div>
+                    <h3>Arts & Drama Hall</h3>
+                    <p>Dedicated space for creative arts, drama performances, and cultural activities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACHIEVEMENTS SECTION -->
+    <section class="achievements-section">
+        <div class="container">
+            <div class="section-title">
+                <span class="subtitle">Our Success</span>
+                <h2>Academic Achievements</h2>
+                <p>Outstanding performance in national examinations and competitions</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">Pass Rate</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-number">42</div>
+                    <div class="stat-label">Division I Students</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-number">15</div>
+                    <div class="stat-label">National Awards</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">University Placement</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Ruhuwiko Secondary School</h4>
+                    <p>A premier girls' secondary school operated by JWTZ, providing quality education with military discipline and strong moral values.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com/ruhuwiko_secondary_school_jwtz" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html"><i class="fas fa-angle-right"></i> About Us</a></li>
+                        <li><a href="admissions.html"><i class="fas fa-angle-right"></i> Admissions</a></li>
+                        <li><a href="calendar.html"><i class="fas fa-angle-right"></i> Calendar</a></li>
+                        <li><a href="gallery.html"><i class="fas fa-angle-right"></i> Gallery</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Student Handbook</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Academic Calendar</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Exam Results</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> School Rules</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to receive updates and news from our school.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address">
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Ruhuwiko Secondary School. All rights reserved. | Powered by JWTZ</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BACK TO TOP BUTTON -->
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script src="main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            setupTabs();
+        });
+
+        function setupTabs() {
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetTab = button.dataset.tab;
+
+                    // Remove active class from all buttons and contents
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+
+                    // Add active class to clicked button and corresponding content
+                    button.classList.add('active');
+                    document.getElementById(targetTab).classList.add('active');
+                });
+            });
+        }
+    </script>
+</body>
+</html>

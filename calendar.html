@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Calendar | Ruhuwiko Secondary School</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="main.css">
+    <style>
+        /* Calendar specific styles */
+        .calendar-hero {
+            background: linear-gradient(135deg, var(--primary-navy), var(--primary-blue));
+            padding: 80px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .calendar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        .calendar-controls {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: -40px auto 40px;
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            z-index: 10;
+        }
+
+        .controls-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .month-navigation {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .month-navigation h2 {
+            font-size: 28px;
+            color: var(--text-dark);
+            margin: 0;
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .nav-btn {
+            background: var(--primary-navy);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary-blue);
+            transform: scale(1.1);
+        }
+
+        .view-options {
+            display: flex;
+            gap: 10px;
+        }
+
+        .view-btn {
+            padding: 10px 20px;
+            background: var(--off-white);
+            border: 2px solid var(--gray-light);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .view-btn.active {
+            background: var(--primary-navy);
+            color: white;
+            border-color: var(--primary-navy);
+        }
+
+        .view-btn:hover:not(.active) {
+            border-color: var(--primary-navy);
+            color: var(--primary-navy);
+        }
+
+        .filter-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+
+        .filter-select {
+            padding: 10px 15px;
+            border: 2px solid var(--gray-light);
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary-navy);
+        }
+
+        .calendar-grid {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 40px;
+        }
+
+        .calendar-header {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .calendar-header .day-header {
+            text-align: center;
+            font-weight: 600;
+            color: var(--text-dark);
+            padding: 15px 0;
+            border-bottom: 2px solid var(--gray-light);
+        }
+
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            border: 1px solid var(--gray-light);
+            border-radius: 8px;
+            padding: 8px;
+            position: relative;
+            cursor: pointer;
+            transition: var(--transition);
+            background: white;
+        }
+
+        .calendar-day:hover {
+            border-color: var(--primary-navy);
+            background: var(--primary-light);
+            transform: scale(1.02);
+        }
+
+        .calendar-day.other-month {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .calendar-day.today {
+            background: var(--accent-gold);
+            color: var(--primary-navy);
+            font-weight: 700;
+            border-color: var(--accent-gold);
+        }
+
+        .calendar-day.has-events {
+            border-color: var(--primary-blue);
+            background: rgba(14, 75, 158, 0.05);
+        }
+
+        .day-number {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .event-dots {
+            display: flex;
+            gap: 3px;
+            flex-wrap: wrap;
+        }
+
+        .event-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .event-dot.academic { background: #3b82f6; }
+        .event-dot.exam { background: #ef4444; }
+        .event-dot.sports { background: #10b981; }
+        .event-dot.cultural { background: #f59e0b; }
+        .event-dot.holiday { background: #8b5cf6; }
+
+        .events-list {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .events-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--gray-light);
+        }
+
+        .events-header h3 {
+            font-size: 24px;
+            color: var(--text-dark);
+            margin: 0;
+        }
+
+        .event-count {
+            background: var(--primary-light);
+            color: var(--primary-navy);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .event-item {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .event-item:hover {
+            background: var(--off-white);
+            border-color: var(--primary-navy);
+            transform: translateX(5px);
+        }
+
+        .event-date {
+            min-width: 80px;
+            text-align: center;
+            background: var(--primary-navy);
+            color: white;
+            border-radius: 10px;
+            padding: 15px 10px;
+        }
+
+        .event-date .day {
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .event-date .month {
+            font-size: 12px;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        .event-details {
+            flex: 1;
+        }
+
+        .event-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .event-meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .event-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .event-meta i {
+            color: var(--accent-gold);
+        }
+
+        .event-description {
+            color: var(--text-light);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .event-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        .event-badge.academic {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+        }
+
+        .event-badge.exam {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+
+        .event-badge.sports {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+        }
+
+        .event-badge.cultural {
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+        }
+
+        .event-badge.holiday {
+            background: rgba(139, 92, 246, 0.1);
+            color: #8b5cf6;
+        }
+
+        .no-events {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-light);
+        }
+
+        .no-events i {
+            font-size: 48px;
+            color: var(--gray-light);
+            margin-bottom: 20px;
+        }
+
+        .no-events h4 {
+            font-size: 20px;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .event-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .event-modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--text-dark);
+            transform: rotate(90deg);
+        }
+
+        .modal-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--gray-light);
+        }
+
+        .modal-header h2 {
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .modal-body {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .modal-meta {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 20px 0;
+            padding: 20px;
+            background: var(--off-white);
+            border-radius: 12px;
+        }
+
+        .modal-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-meta i {
+            color: var(--accent-gold);
+            font-size: 18px;
+        }
+
+        @media (max-width: 992px) {
+            .controls-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .month-navigation {
+                justify-content: center;
+            }
+
+            .view-options {
+                justify-content: center;
+            }
+
+            .filter-section {
+                grid-template-columns: 1fr;
+            }
+
+            .calendar-header,
+            .calendar-days {
+                gap: 5px;
+            }
+
+            .calendar-day {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .calendar-container {
+                padding: 0 20px;
+            }
+
+            .calendar-controls,
+            .calendar-grid,
+            .events-list {
+                padding: 20px;
+            }
+
+            .event-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .event-date {
+                align-self: center;
+            }
+
+            .modal-content {
+                padding: 30px 20px;
+            }
+
+            .modal-meta {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-phone"></i> +255 23 260 4142</span>
+                <span><i class="fas fa-envelope"></i> info@ruhuwiko.sc.tz</span>
+                <span><i class="fas fa-map-marker-alt"></i> Songea, Ruvuma</span>
+            </div>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN NAVIGATION -->
+    <nav class="main-nav" id="mainNav">
+        <div class="nav-container">
+            <img src="logo.jpg" alt="Ruhuwiko School Logo" class="nav-logo">
+            <div class="nav-center">
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" data-translate-nav="home">Home</a></li>
+                    <li><a href="about.html" data-translate-nav="about">About</a></li>
+                    <li><a href="academics.html" data-translate-nav="academics">Academics</a></li>
+                    <li><a href="admissions.html" data-translate-nav="admissions">Admissions</a></li>
+                    <li><a href="calendar.html" class="active" data-translate-nav="calendar">Calendar</a></li>
+                    <li><a href="gallery.html" data-translate-nav="gallery">Gallery</a></li>
+                    <li><a href="contact.html" data-translate-nav="contact">Contact</a></li>
+                    <li><a href="portal.html" class="btn-portal" data-translate-nav="portal"><i class="fas fa-user-graduate"></i> Student Portal</a></li>
+                </ul>
+                <div class="nav-right">
+                    <div class="search-container">
+                        <button class="search-toggle" id="searchToggle">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <div class="search-bar" id="searchBar">
+                            <input type="text" placeholder="Search..." data-translate-placeholder="search.placeholder">
+                        </div>
+                    </div>
+                    <div class="lang-toggle">
+                        <button class="lang-btn active" data-lang="en">EN</button>
+                        <button class="lang-btn" data-lang="sw">SW</button>
+                    </div>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="hamburger" id="hamburger">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </div>
+            </div>
+            <img src="logo2.png" alt="Ruhuwiko School Logo" class="nav-logo">
+        </div>
+    </nav>
+
+    <!-- CALENDAR HERO -->
+    <section class="calendar-hero">
+        <div class="container">
+            <h1>School Calendar</h1>
+            <p>Stay updated with important dates, events, and activities</p>
+        </div>
+    </section>
+
+    <!-- CALENDAR CONTROLS -->
+    <div class="calendar-container">
+        <div class="calendar-controls">
+            <div class="controls-header">
+                <div class="month-navigation">
+                    <button class="nav-btn" id="prevMonth">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <h2 id="currentMonth">January 2026</h2>
+                    <button class="nav-btn" id="nextMonth">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                
+                <div class="view-options">
+                    <button class="view-btn active" data-view="month">Month</button>
+                    <button class="view-btn" data-view="list">List</button>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-group">
+                    <label for="categoryFilter">Category</label>
+                    <select class="filter-select" id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <option value="academic">Academic</option>
+                        <option value="exam">Examinations</option>
+                        <option value="sports">Sports</option>
+                        <option value="cultural">Cultural</option>
+                        <option value="holiday">Holidays</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="termFilter">Term</label>
+                    <select class="filter-select" id="termFilter">
+                        <option value="all">All Terms</option>
+                        <option value="term1">Term I</option>
+                        <option value="term2">Term II</option>
+                        <option value="term3">Term III</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="yearFilter">Year</label>
+                    <select class="filter-select" id="yearFilter">
+                        <option value="2026">2026</option>
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="searchFilter">Search Events</label>
+                    <input type="text" class="filter-select" id="searchFilter" placeholder="Search events...">
+                </div>
+            </div>
+        </div>
+
+        <!-- CALENDAR GRID -->
+        <div class="calendar-grid" id="calendarView">
+            <div class="calendar-header">
+                <div class="day-header">Sun</div>
+                <div class="day-header">Mon</div>
+                <div class="day-header">Tue</div>
+                <div class="day-header">Wed</div>
+                <div class="day-header">Thu</div>
+                <div class="day-header">Fri</div>
+                <div class="day-header">Sat</div>
+            </div>
+            <div class="calendar-days" id="calendarDays">
+                <!-- Calendar days will be generated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- EVENTS LIST -->
+        <div class="events-list" id="eventsListView" style="display: none;">
+            <div class="events-header">
+                <h3>Upcoming Events</h3>
+                <span class="event-count" id="eventCount">0 events</span>
+            </div>
+            <div id="eventsList">
+                <!-- Events will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- EVENT MODAL -->
+    <div class="event-modal" id="eventModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <h2 id="modalTitle">Event Title</h2>
+                <span class="event-badge" id="modalCategory">Academic</span>
+            </div>
+            <div class="modal-body">
+                <p id="modalDescription">Event description will appear here...</p>
+                <div class="modal-meta">
+                    <div class="modal-meta-item">
+                        <i class="fas fa-calendar"></i>
+                        <span id="modalDate">Date</span>
+                    </div>
+                    <div class="modal-meta-item">
+                        <i class="fas fa-clock"></i>
+                        <span id="modalTime">Time</span>
+                    </div>
+                    <div class="modal-meta-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="modalLocation">Location</span>
+                    </div>
+                    <div class="modal-meta-item">
+                        <i class="fas fa-user"></i>
+                        <span id="modalOrganizer">Organizer</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Ruhuwiko Secondary School</h4>
+                    <p>A premier girls' secondary school operated by JWTZ, providing quality education with military discipline and strong moral values.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html"><i class="fas fa-angle-right"></i> About Us</a></li>
+                        <li><a href="academics.html"><i class="fas fa-angle-right"></i> Academics</a></li>
+                        <li><a href="admissions.html"><i class="fas fa-angle-right"></i> Admissions</a></li>
+                        <li><a href="gallery.html"><i class="fas fa-angle-right"></i> Gallery</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Student Handbook</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Academic Calendar</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Exam Results</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> School Rules</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to receive updates and news from our school.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address">
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Ruhuwiko Secondary School. All rights reserved. | Powered by JWTZ</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BACK TO TOP BUTTON -->
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script src="main.js"></script>
+    <script>
+        // Calendar specific JavaScript
+        let currentDate = new Date();
+        let currentView = 'month';
+        let events = [];
+
+        // Sample events data
+        const sampleEvents = [
+            {
+                id: 1,
+                title: "Form I Orientation",
+                date: "2026-01-15",
+                time: "08:00 AM",
+                category: "academic",
+                term: "term1",
+                description: "Orientation program for new Form I students and parents.",
+                location: "School Assembly Hall",
+                organizer: "Academic Office"
+            },
+            {
+                id: 2,
+                title: "Mid-Term Examinations",
+                date: "2026-02-20",
+                time: "08:00 AM",
+                category: "exam",
+                term: "term1",
+                description: "Mid-term examinations for all forms.",
+                location: "Examination Halls",
+                organizer: "Examination Office"
+            },
+            {
+                id: 3,
+                title: "Sports Day",
+                date: "2026-03-10",
+                time: "09:00 AM",
+                category: "sports",
+                term: "term1",
+                description: "Annual inter-house sports competition.",
+                location: "School Sports Ground",
+                organizer: "Sports Department"
+            },
+            {
+                id: 4,
+                title: "Cultural Festival",
+                date: "2026-04-05",
+                time: "02:00 PM",
+                category: "cultural",
+                term: "term2",
+                description: "Annual cultural festival showcasing student talents.",
+                location: "School Auditorium",
+                organizer: "Cultural Committee"
+            },
+            {
+                id: 5,
+                title: "End of Term I",
+                date: "2026-04-12",
+                time: "12:00 PM",
+                category: "holiday",
+                term: "term1",
+                description: "End of Term I and beginning of holiday.",
+                location: "School",
+                organizer: "Administration"
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCalendar();
+            loadEvents();
+            setupEventListeners();
+        });
+
+        function initializeCalendar() {
+            updateMonthDisplay();
+            generateCalendarDays();
+        }
+
+        function loadEvents() {
+            events = sampleEvents;
+            applyFilters();
+        }
+
+        function setupEventListeners() {
+            // Month navigation
+            document.getElementById('prevMonth').addEventListener('click', () => {
+                currentDate.setMonth(currentDate.getMonth() - 1);
+                updateMonthDisplay();
+                generateCalendarDays();
+            });
+
+            document.getElementById('nextMonth').addEventListener('click', () => {
+                currentDate.setMonth(currentDate.getMonth() + 1);
+                updateMonthDisplay();
+                generateCalendarDays();
+            });
+
+            // View toggle
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentView = this.dataset.view;
+                    toggleView();
+                });
+            });
+
+            // Filters
+            document.getElementById('categoryFilter').addEventListener('change', applyFilters);
+            document.getElementById('termFilter').addEventListener('change', applyFilters);
+            document.getElementById('yearFilter').addEventListener('change', applyFilters);
+            document.getElementById('searchFilter').addEventListener('input', debounce(applyFilters, 300));
+
+            // Modal
+            document.getElementById('closeModal').addEventListener('click', closeModal);
+            document.getElementById('eventModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+        }
+
+        function updateMonthDisplay() {
+            const monthNames = ["January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"];
+            document.getElementById('currentMonth').textContent = 
+                `${monthNames[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
+        }
+
+        function generateCalendarDays() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const daysInPrevMonth = new Date(year, month, 0).getDate();
+
+            const calendarDays = document.getElementById('calendarDays');
+            calendarDays.innerHTML = '';
+
+            // Previous month days
+            for (let i = firstDay - 1; i >= 0; i--) {
+                const day = createDayElement(daysInPrevMonth - i, true, month - 1, year);
+                calendarDays.appendChild(day);
+            }
+
+            // Current month days
+            const today = new Date();
+            for (let day = 1; day <= daysInMonth; day++) {
+                const isToday = today.getFullYear() === year && 
+                               today.getMonth() === month && 
+                               today.getDate() === day;
+                const dayElement = createDayElement(day, false, month, year, isToday);
+                calendarDays.appendChild(dayElement);
+            }
+
+            // Next month days
+            const totalCells = calendarDays.children.length;
+            const remainingCells = 42 - totalCells; // 6 weeks *7 days
+            for (let day = 1; day <= remainingCells; day++) {
+                const dayElement = createDayElement(day, true, month + 1, year);
+                calendarDays.appendChild(dayElement);
+            }
+        }
+
+        function createDayElement(day, isOtherMonth, month, year, isToday = false) {
+            const dayElement = document.createElement('div');
+            dayElement.className = 'calendar-day';
+            
+            if (isOtherMonth) {
+                dayElement.classList.add('other-month');
+            }
+            
+            if (isToday) {
+                dayElement.classList.add('today');
+            }
+
+            const dayNumber = document.createElement('div');
+            dayNumber.className = 'day-number';
+            dayNumber.textContent = day;
+            dayElement.appendChild(dayNumber);
+
+            // Check for events on this day
+            const dayEvents = getEventsForDate(day, month, year);
+            if (dayEvents.length > 0) {
+                dayElement.classList.add('has-events');
+                const eventDots = document.createElement('div');
+                eventDots.className = 'event-dots';
+                
+                dayEvents.slice(0, 3).forEach(event => {
+                    const dot = document.createElement('div');
+                    dot.className = `event-dot ${event.category}`;
+                    eventDots.appendChild(dot);
+                });
+                
+                dayElement.appendChild(eventDots);
+                dayElement.addEventListener('click', () => showDayEvents(day, month, year));
+            }
+
+            return dayElement;
+        }
+
+        function getEventsForDate(day, month, year) {
+            const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+            return events.filter(event => event.date === dateStr);
+        }
+
+        function toggleView() {
+            const calendarView = document.getElementById('calendarView');
+            const eventsListView = document.getElementById('eventsListView');
+            
+            if (currentView === 'month') {
+                calendarView.style.display = 'block';
+                eventsListView.style.display = 'none';
+            } else {
+                calendarView.style.display = 'none';
+                eventsListView.style.display = 'block';
+                displayEventsList();
+            }
+        }
+
+        function applyFilters() {
+            const category = document.getElementById('categoryFilter').value;
+            const term = document.getElementById('termFilter').value;
+            const year = document.getElementById('yearFilter').value;
+            const search = document.getElementById('searchFilter').value.toLowerCase();
+
+            let filteredEvents = sampleEvents.filter(event => {
+                const categoryMatch = category === 'all' || event.category === category;
+                const termMatch = term === 'all' || event.term === term;
+                const yearMatch = event.date.startsWith(year);
+                const searchMatch = !search || 
+                    event.title.toLowerCase().includes(search) || 
+                    event.description.toLowerCase().includes(search);
+                
+                return categoryMatch && termMatch && yearMatch && searchMatch;
+            });
+
+            events = filteredEvents;
+            
+            if (currentView === 'month') {
+                generateCalendarDays();
+            } else {
+                displayEventsList();
+            }
+        }
+
+        function displayEventsList() {
+            const eventsList = document.getElementById('eventsList');
+            const eventCount = document.getElementById('eventCount');
+            
+            if (events.length === 0) {
+                eventsList.innerHTML = `
+                    <div class="no-events">
+                        <i class="fas fa-calendar-times"></i>
+                        <h4>No events found</h4>
+                        <p>Try adjusting your filters or search criteria</p>
+                    </div>
+                `;
+                eventCount.textContent = '0 events';
+                return;
+            }
+
+            eventCount.textContent = `${events.length} event${events.length !== 1 ? 's' : ''}`;
+            
+            eventsList.innerHTML = events.map(event => `
+                <div class="event-item" onclick="showEventDetails(${event.id})">
+                    <div class="event-date">
+                        <div class="day">${new Date(event.date).getDate()}</div>
+                        <div class="month">${new Date(event.date).toLocaleDateString('en', { month: 'short' })}</div>
+                    </div>
+                    <div class="event-details">
+                        <h4 class="event-title">${event.title}</h4>
+                        <div class="event-meta">
+                            <span><i class="fas fa-clock"></i> ${event.time}</span>
+                            <span><i class="fas fa-map-marker-alt"></i> ${event.location}</span>
+                        </div>
+                        <p class="event-description">${event.description}</p>
+                        <span class="event-badge ${event.category}">${event.category}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showDayEvents(day, month, year) {
+            const dayEvents = getEventsForDate(day, month, year);
+            if (dayEvents.length === 0) return;
+            
+            // Show events for this specific day (could expand this to show a modal)
+            const eventNames = dayEvents.map(e => e.title).join(', ');
+            showNotification(`Events on ${month + 1}/${day}/${year}: ${eventNames}`, 'info');
+        }
+
+        function showEventDetails(eventId) {
+            const event = events.find(e => e.id === eventId);
+            if (!event) return;
+
+            document.getElementById('modalTitle').textContent = event.title;
+            document.getElementById('modalCategory').textContent = event.category;
+            document.getElementById('modalDescription').textContent = event.description;
+            document.getElementById('modalDate').textContent = new Date(event.date).toLocaleDateString();
+            document.getElementById('modalTime').textContent = event.time;
+            document.getElementById('modalLocation').textContent = event.location;
+            document.getElementById('modalOrganizer').textContent = event.organizer;
+
+            document.getElementById('eventModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('eventModal').classList.remove('active');
+        }
+
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+    </script>
+</body>
+</html>

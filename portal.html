@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Portal | Ruhuwiko Secondary School</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="main.css">
+    <style>
+        /* Portal specific styles */
+        .portal-hero {
+            background: linear-gradient(135deg, var(--primary-navy), var(--primary-blue));
+            padding: 80px 0 120px;
+            color: white;
+            text-align: center;
+        }
+
+        .login-container {
+            max-width: 1200px;
+            margin: -60px auto 80px;
+            padding: 0 32px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .login-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            margin-top: 40px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow-xl);
+            padding: 50px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-navy), var(--accent-gold));
+        }
+
+        .login-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .login-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(10, 36, 114, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 36px;
+            color: var(--primary-navy);
+        }
+
+        .login-header h2 {
+            font-size: 28px;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .login-header p {
+            color: var(--text-light);
+            font-size: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid var(--gray-light);
+            border-radius: 10px;
+            font-size: 16px;
+            transition: var(--transition);
+            background: var(--off-white);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-navy);
+            background: var(--white);
+            box-shadow: 0 0 0 4px rgba(10, 36, 114, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: var(--text-light);
+        }
+
+        .input-icon {
+            position: relative;
+        }
+
+        .input-icon i {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .input-icon i:hover {
+            color: var(--primary-navy);
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .remember-me input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+
+        .forgot-link {
+            color: var(--primary-navy);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .forgot-link:hover {
+            color: var(--accent-gold);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 18px;
+            background: var(--primary-navy);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-login:hover {
+            background: var(--primary-blue);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-login:disabled {
+            background: var(--gray-light);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--gray-light);
+        }
+
+        .divider span {
+            background: white;
+            padding: 0 20px;
+            color: var(--text-light);
+            font-size: 14px;
+            position: relative;
+        }
+
+        .quick-links {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid var(--gray-light);
+        }
+
+        .quick-links h4 {
+            font-size: 16px;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .quick-links-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .quick-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            background: var(--off-white);
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        .quick-link:hover {
+            background: var(--primary-light);
+            transform: translateX(5px);
+        }
+
+        .quick-link i {
+            font-size: 20px;
+            color: var(--primary-navy);
+        }
+
+        .quick-link span {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .portal-features {
+            padding: 80px 0;
+            background: var(--off-white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .portal-feature {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .portal-feature:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .portal-feature-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(10, 36, 114, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 30px;
+            color: var(--primary-navy);
+        }
+
+        .portal-feature h3 {
+            font-size: 18px;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .portal-feature p {
+            color: var(--text-light);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--white);
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+        }
+
+        .btn-login.loading .loading-spinner {
+            display: inline-block;
+        }
+
+        @media (max-width: 992px) {
+            .login-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .login-container {
+                margin-top: -40px;
+                padding: 0 20px;
+            }
+
+            .login-card {
+                padding: 30px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-links-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-phone"></i> +255 23 260 4142</span>
+                <span><i class="fas fa-envelope"></i> info@ruhuwiko.sc.tz</span>
+                <span><i class="fas fa-map-marker-alt"></i> Songea, Ruvuma</span>
+            </div>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN NAVIGATION -->
+    <nav class="main-nav" id="mainNav">
+        <div class="nav-container">
+            <img src="logo.jpg" alt="Ruhuwiko School Logo" class="nav-logo">
+            <div class="nav-center">
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" data-translate-nav="home">Home</a></li>
+                    <li><a href="about.html" data-translate-nav="about">About</a></li>
+                    <li><a href="academics.html" data-translate-nav="academics">Academics</a></li>
+                    <li><a href="admissions.html" data-translate-nav="admissions">Admissions</a></li>
+                    <li><a href="calendar.html" data-translate-nav="calendar">Calendar</a></li>
+                    <li><a href="gallery.html" data-translate-nav="gallery">Gallery</a></li>
+                    <li><a href="contact.html" data-translate-nav="contact">Contact</a></li>
+                    <li><a href="portal.html" class="btn-portal active" data-translate-nav="portal"><i class="fas fa-users"></i> Parent Portal</a></li>
+                </ul>
+                <div class="nav-right">
+                    <div class="search-container">
+                        <button class="search-toggle" id="searchToggle">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <div class="search-bar" id="searchBar">
+                            <input type="text" placeholder="Search..." data-translate-placeholder="search.placeholder">
+                        </div>
+                    </div>
+                    <div class="lang-toggle">
+                        <button class="lang-btn active" data-lang="en">EN</button>
+                        <button class="lang-btn" data-lang="sw">SW</button>
+                    </div>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="hamburger" id="hamburger">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </div>
+            </div>
+            <img src="logo2.png" alt="Ruhuwiko School Logo" class="nav-logo">
+        </div>
+    </nav>
+
+    <!-- PORTAL HERO -->
+    <section class="portal-hero">
+        <div class="container">
+            <h1 data-translate="title">Parent Portal</h1>
+            <p data-translate="subtitle">Monitor your child's academic progress, attendance, and school activities</p>
+        </div>
+    </section>
+
+    <!-- LOGIN SECTION -->
+    <div class="login-container">
+        <div class="login-grid">
+            <!-- Parent Login -->
+            <div class="login-card">
+                <div class="login-header">
+                    <div class="login-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h2 data-translate="parentLogin">Parent Login</h2>
+                    <p>Monitor your child's progress</p>
+                </div>
+
+                <form id="parentLoginForm">
+                    <div class="form-group">
+                        <label for="parentEmail" data-translate="username">Email Address</label>
+                        <div class="input-icon">
+                            <input type="email" id="parentEmail" name="email" placeholder="Enter your email" data-translate-placeholder="placeholder" required>
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="parentPassword" data-translate="password">Password</label>
+                        <div class="input-icon">
+                            <input type="password" id="parentPassword" name="password" placeholder="Enter your password" data-translate-placeholder="placeholder" required>
+                            <i class="fas fa-eye" id="toggleParentPassword"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" id="rememberParent">
+                            <span data-translate="rememberMe">Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-link" data-translate="forgotPassword">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="btn-login" id="parentLoginBtn">
+                        <span data-translate="login">Login as Parent</span>
+                        <div class="loading-spinner"></div>
+                    </button>
+                </form>
+
+                <div class="quick-links">
+                    <h4 data-translate="quickAccess">Quick Access</h4>
+                    <div class="quick-links-grid">
+                        <a href="#" class="quick-link">
+                            <i class="fas fa-chart-line"></i>
+                            <span data-translate="progress">Academic Progress</span>
+                        </a>
+                        <a href="#" class="quick-link">
+                            <i class="fas fa-credit-card"></i>
+                            <span data-translate="fees">Fee Payment</span>
+                        </a>
+                        <a href="#" class="quick-link">
+                            <i class="fas fa-comments"></i>
+                            <span data-translate="messages">Messages</span>
+                        </a>
+                        <a href="#" class="quick-link">
+                            <i class="fas fa-calendar-check"></i>
+                            <span data-translate="attendance">Attendance Tracking</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PORTAL FEATURES -->
+    <section class="portal-features">
+        <div class="container">
+            <div class="section-title">
+                <span class="subtitle" data-translate="portalFeatures">Portal Features</span>
+                <h2 data-translate="portalTitle">Everything Parents Need in One Place</h2>
+                <p data-translate="portalDescription">Comprehensive tools for parents to monitor their child's progress and stay connected with school activities</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="portal-feature">
+                    <div class="portal-feature-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 data-translate="academicRecords">Academic Records</h3>
+                    <p>View grades, transcripts, and academic performance history</p>
+                </div>
+
+                <div class="portal-feature">
+                    <div class="portal-feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 data-translate="progressMonitoring">Progress Monitoring</h3>
+                    <p>Track your child's academic performance and attendance</p>
+                </div>
+
+                <div class="portal-feature">
+                    <div class="portal-feature-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3 data-translate="feePayment">Fee Payment</h3>
+                    <p>View and manage school fees and payment history</p>
+                </div>
+
+                <div class="portal-feature">
+                    <div class="portal-feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3 data-translate="teacherCommunication">Teacher Communication</h3>
+                    <p>Send messages and receive feedback from teachers</p>
+                </div>
+
+                <div class="portal-feature">
+                    <div class="portal-feature-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3 data-translate="attendanceTracking">Attendance Tracking</h3>
+                    <p>Monitor your child's attendance and punctuality</p>
+                </div>
+
+                <div class="portal-feature">
+                    <div class="portal-feature-icon">
+                        <i class="fas fa-file-download"></i>
+                    </div>
+                    <h3 data-translate="downloadResources">Download Resources</h3>
+                    <p>Access study materials, syllabus, and learning resources</p>
+                </div>
+
+                <div class="portal-feature">
+                    <div class="portal-feature-icon">
+                        <i class="fas fa-comment-dots"></i>
+                    </div>
+                    <h3>Messaging</h3>
+                    <p>Communicate with teachers and school administration</p>
+                </div>
+
+                <div class="portal-feature">
+                    <div class="portal-feature-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <h3>Account Settings</h3>
+                    <p>Manage your profile and security preferences</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Ruhuwiko Secondary School</h4>
+                    <p>A premier girls' secondary school operated by JWTZ, providing quality education with military discipline and strong moral values.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html"><i class="fas fa-angle-right"></i> About Us</a></li>
+                        <li><a href="academics.html"><i class="fas fa-angle-right"></i> Academics</a></li>
+                        <li><a href="admissions.html"><i class="fas fa-angle-right"></i> Admissions</a></li>
+                        <li><a href="gallery.html"><i class="fas fa-angle-right"></i> Gallery</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Student Handbook</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Academic Calendar</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Exam Results</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> School Rules</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to receive updates and news from our school.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address">
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Ruhuwiko Secondary School. All rights reserved. | Powered by JWTZ</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BACK TO TOP BUTTON -->
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script src="main.js"></script>
+    <script>
+        // Portal specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Password visibility toggle
+            const toggleParentPassword = document.getElementById('toggleParentPassword');
+            const parentPasswordInput = document.getElementById('parentPassword');
+
+            if (toggleParentPassword) {
+                toggleParentPassword.addEventListener('click', function() {
+                    const type = parentPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                    parentPasswordInput.setAttribute('type', type);
+                    this.classList.toggle('fa-eye');
+                    this.classList.toggle('fa-eye-slash');
+                });
+            }
+
+            // Parent login form
+            const parentLoginForm = document.getElementById('parentLoginForm');
+            if (parentLoginForm) {
+                parentLoginForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    handleParentLogin();
+                });
+            }
+        });
+
+        function handleParentLogin() {
+            const loginBtn = document.getElementById('parentLoginBtn');
+            const originalText = loginBtn.querySelector('span').textContent;
+            
+            // Show loading state
+            loginBtn.disabled = true;
+            loginBtn.querySelector('span').textContent = 'Logging in...';
+            loginBtn.querySelector('.loading-spinner').style.display = 'block';
+
+            // Simulate login process
+            setTimeout(() => {
+                btn.classList.remove('loading');
+                btn.disabled = false;
+
+                // Simulate successful login
+                if (userType === 'student') {
+                    const studentId = formData.get('studentId');
+                    if (studentId) {
+                        showNotification('Login successful! Redirecting to student dashboard...', 'success');
+                        // Redirect to student dashboard (simulated)
+                        setTimeout(() => {
+                            showNotification('Student dashboard would open here in a real application.', 'info');
+                        }, 2000);
+                    }
+                } else {
+                    const email = formData.get('email');
+                    if (email) {
+                        showNotification('Login successful! Redirecting to parent dashboard...', 'success');
+                        // Redirect to parent dashboard (simulated)
+                        setTimeout(() => {
+                            showNotification('Parent dashboard would open here in a real application.', 'info');
+                        }, 2000);
+                    }
+                }
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

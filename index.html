@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruhuwiko Secondary School | Excellence in Education</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <!-- LOADER -->
+    <div class="loader-wrapper" id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">
+                <img src="logo.jpg" alt="Ruhuwiko Logo">
+            </div>
+            <h1 class="loader-title">RUHUWIKO</h1>
+            <p class="loader-subtitle">SECONDARY SCHOOL</p>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <div class="message" id="notificationMessage">Karibu Ruhuwiko Secondary School</div>
+        <i class="fas fa-times close" onclick="hideNotification()"></i>
+    </div>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-phone-alt"></i> +255 25 260 1234</span>
+                <span><i class="fas fa-envelope"></i> info@ruhuwikosec.ac.tz</span>
+                <span><i class="fas fa-map-marker-alt"></i> P.O. Box 448, Songea</span>
+            </div>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://instagram.com/ruhuwiko_secondary_school_jwtz" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN NAVIGATION -->
+    <nav class="main-nav" id="mainNav">
+        <div class="nav-container">
+            <img src="logo.jpg" alt="Ruhuwiko School Logo" class="nav-logo">
+            <div class="nav-center">
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="active" data-translate-nav="home">Home</a></li>
+                    <li><a href="about.html" data-translate-nav="about">About</a></li>
+                    <li><a href="academics.html" data-translate-nav="academics">Academics</a></li>
+                    <li><a href="admissions.html" data-translate-nav="admissions">Admissions</a></li>
+                    <li><a href="calendar.html" data-translate-nav="calendar">Calendar</a></li>
+                    <li><a href="gallery.html" data-translate-nav="gallery">Gallery</a></li>
+                    <li><a href="contact.html" data-translate-nav="contact">Contact</a></li>
+                    <li><a href="portal.html" class="btn-portal" data-translate-nav="portal"><i class="fas fa-user-graduate"></i> Student Portal</a></li>
+                </ul>
+                <div class="nav-right">
+                    <div class="search-container">
+                        <button class="search-toggle" id="searchToggle">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <div class="search-bar" id="searchBar">
+                            <input type="text" placeholder="Search..." data-translate-placeholder="search.placeholder">
+                        </div>
+                    </div>
+                    <div class="lang-toggle">
+                        <button class="lang-btn active" data-lang="en">EN</button>
+                        <button class="lang-btn" data-lang="sw">SW</button>
+                    </div>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="hamburger" id="hamburger">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </div>
+            </div>
+            <img src="logo2.png" alt="Ruhuwiko School Logo" class="nav-logo">
+        </div>
+    </nav>
+
+    <!-- HERO SLIDER -->
+    <section class="hero-slider" id="heroSlider">
+        <div class="slide active" style="background-image: url('back.jpg')">
+            <div class="container">
+                <div class="slide-content">
+                    <span class="slide-tag">Elimu Bora</span>
+                    <h2>Shaping Future Leaders Through Excellence</h2>
+                    <p>Shule ya sekondari na msingi inayomilikiwa na JWTZ, Songea. Tunalea wanafunzi wenye nidhamu, taaluma na maadili bora.</p>
+                    <div class="slide-buttons">
+                        <a href="about.html" class="btn btn-primary">Jifunze Zaidi</a>
+                        <a href="admissions.html" class="btn btn-outline">Jiunge Nasi</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide" style="background-image: url('back1.jpg')">
+            <div class="container">
+                <div class="slide-content">
+                    <span class="slide-tag">Mazingira Bora</span>
+                    <h2>Modern Facilities for Modern Learning</h2>
+                    <p>Mabweni ya kisasa, madarasa bora, na walimu wenye ujuzi wa kufundisha.</p>
+                    <div class="slide-buttons">
+                        <a href="facilities.html" class="btn btn-primary">Angalia Vifaa</a>
+                        <a href="gallery.html" class="btn btn-outline">Picha Zaidi</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <button class="slider-arrow prev" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+        <button class="slider-arrow next" onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></button>
+
+        <div class="slider-nav" id="sliderNav">
+            <span class="slider-dot active" onclick="currentSlide(0)"></span>
+            <span class="slider-dot" onclick="currentSlide(1)"></span>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <span class="subtitle">Kwa Nini Tuchague</span>
+                <h2>Why Choose Ruhuwiko Secondary?</h2>
+                <p>Sababu za kujiunga na shule yetu na kujiunga na jamii ya wanafunzi bora</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Military Discipline</h3>
+                    <p>Inasimamiwa moja kwa moja na Jeshi la Wananchi la Tanzania (JWTZ) kwa nidhamu na maadili bora.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>Academic Excellence</h3>
+                    <p>Walimu wenye uzoefu na mazingira mazuri ya kujifunza yanayokuza ubora wa kitaaluma.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Safe Boarding</h3>
+                    <p>Mabweni ya kisasa yenye usalama na huduma bora kwa wanafunzi wote.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Strong Community</h3>
+                    <p>Wanafunzi kutoka maeneo mbalimbali Tanzania wanaounda jamii yenye ushirikiano.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS SECTION -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" id="studentCount">0</div>
+                    <div class="stat-label">Wanafunzi</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="teacherCount">0</div>
+                    <div class="stat-label">Walimu</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="graduateCount">0</div>
+                    <div class="stat-label">Wahitimu</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="yearCount">0</div>
+                    <div class="stat-label">Miaka</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="campus.jpg" alt="Ruhuwiko Secondary School">
+                    <div class="experience-badge">
+                        <span class="number">20+</span>
+                        <span class="text">Years of Excellence</span>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <span class="subtitle">Kuhusu Sisi</span>
+                    <h2>Karibu Shule ya Sekondari Ruhuwiko</h2>
+                    <p>Shule ya Sekondari Ruhuwiko  iliyopo Songea, Mkoa wa Ruvuma. Shule hii inamilikiwa na Jeshi la Wananchi wa Tanzania (JWTZ) na inatoa elimu ya kidato cha kwanza hadi cha sita (O-Level na A-level) .</p>
+                    <p>Tunaamini katika kutoa elimu bora inayochanganya taaluma, nidhamu, na maadili. Wanafunzi wetu wanajulikana kwa ubora wao kitaaluma na nidhamu bora.</p>
+                    
+                    <ul class="about-features">
+                        <li><i class="fas fa-check-circle"></i> O-Level na A-leve  (kidato cha I-VI)</li>
+                        <li><i class="fas fa-check-circle"></i> wavulana na wasichana- bweni & kutwa</li>
+                        <li><i class="fas fa-check-circle"></i> inaratibiwa na JWTZ</li>
+                        <li><i class="fas fa-check-circle"></i> Located in Songea, Ruvuma</li>
+                    </ul>
+
+                    <a href="about.html" class="btn btn-primary">Soma Zaidi <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANNOUNCEMENTS SECTION -->
+    <section class="announcements">
+        <div class="container">
+            <div class="section-title">
+                <span class="subtitle">Matangazo</span>
+                <h2>Habari na Matukio</h2>
+                <p>Taarifa muhimu kwa wanafunzi, wazazi na wadau wote</p>
+            </div>
+            <div class="announcement-grid" id="announcementGrid">
+                <!-- Announcements will be loaded here via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <span class="subtitle">shuhuda</span>
+                <h2>wanafunzi wetu wanasema nini</h2>
+                <p>Maoni kutoka kwa wanafunzi wetu na wahitimu</p>
+            </div>
+            <div class="testimonial-grid" id="testimonialGrid">
+                <!-- Testimonials will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Jiunge Nasi Leo!</h2>
+                <p>Nafasi za kujiunga na kidato cha kwanza na cha tatu zimefunguliwa. Tuma maombi yako kabla ya tarehe ya kufunga.</p>
+                <div class="cta-buttons">
+                    <a href="admissions.html" class="btn btn-light">Omba Kujiunga</a>
+                    <a href="contact.html" class="btn btn-outline">Wasiliana Nasi</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Ruhuwiko sekondari</h4>
+                    <p>Shule ya wavulana na wasichana inayomilikiwa na JWTZ, Songea. Tunatoa elimu bora kwa kizazi kijacho kwa kuzingatia nidhamu na maadili.</p>
+                    <div class="social-links" style="margin-top: 20px;">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com/ruhuwiko_secondary_school_jwtz"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>viunganishi vya haraka</h4>
+                    <ul>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> Kuhusu Sisi</a></li>
+                        <li><a href="admissions.html"><i class="fas fa-chevron-right"></i> Kujiunga</a></li>
+                        <li><a href="academics.html"><i class="fas fa-chevron-right"></i> Taaluma</a></li>
+                        <li><a href="news.html"><i class="fas fa-chevron-right"></i> Habari</a></li>
+                        <li><a href="calendar.html"><i class="fas fa-chevron-right"></i> Kalenda</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>vyanzo</h4>
+                    <ul>
+                        <li><a href="downloads.html"><i class="fas fa-chevron-right"></i> Nyaraka</a></li>
+                        <li><a href="staff.html"><i class="fas fa-chevron-right"></i> Walimu</a></li>
+                        <li><a href="library.html"><i class="fas fa-chevron-right"></i> Maktaba</a></li>
+                        <li><a href="rules.html"><i class="fas fa-chevron-right"></i> Kanuni</a></li>
+                        <li><a href="faq.html"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>habari na matukio</h4>
+                    <p>Jisajili kupata habari na matangazo yetu kwa barua pepe yako.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Barua pepe yako" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Shule ya Sekondari Ruhuwiko. All rights reserved. | inaratibiwa na <a href="#" style="color: #e6b422; text-decoration: none;">JWTZ</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BACK TO TOP -->
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script>
+        // ===== LOADER =====
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loader').classList.add('fade-out');
+            }, 3000);
+        });
+
+        // ===== NOTIFICATION =====
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            const messageEl = document.getElementById('notificationMessage');
+            messageEl.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(function() {
+                notification.classList.remove('show');
+            }, 5000);
+        }
+
+        function hideNotification() {
+            document.getElementById('notification').classList.remove('show');
+        }
+
+        // Show welcome notification
+        setTimeout(function() {
+            showNotification('Karibu Ruhuwiko Secondary School');
+        }, 4000);
+
+        // ===== NAVIGATION SCROLL EFFECT =====
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('mainNav');
+            const backToTop = document.getElementById('backToTop');
+            
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+                backToTop.classList.add('show');
+            } else {
+                nav.classList.remove('scrolled');
+                backToTop.classList.remove('show');
+            }
+        });
+
+        // ===== MOBILE MENU =====
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburger.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+            hamburger.innerHTML = navMenu.classList.contains('active') ? 
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!navMenu.contains(event.target) && !hamburger.contains(event.target)) {
+                navMenu.classList.remove('active');
+                hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        });
+
+        // ===== HERO SLIDER =====
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.slider-dot');
+        let slideInterval;
+
+        function showSlide(index) {
+            if (index < 0) index = slides.length - 1;
+            if (index >= slides.length) index = 0;
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+            currentSlideIndex = index;
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlideIndex + direction);
+            resetInterval();
+        }
+
+        function currentSlide(index) {
+            showSlide(index);
+            resetInterval();
+        }
+
+        function startSlideInterval() {
+            slideInterval = setInterval(function() {
+                changeSlide(1);
+            }, 5000);
+        }
+
+        function resetInterval() {
+            clearInterval(slideInterval);
+            startSlideInterval();
+        }
+
+        startSlideInterval();
+
+        // ===== ANIMATED COUNTERS =====
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(function() {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + '+';
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current) + '+';
+                }
+            }, 30);
+        }
+
+        // Check if element is in viewport
+        function isInViewport(element) {
+            const rect = element.getBoundingClientRect();
+            return (
+                rect.top >= 0 &&
+                rect.left >= 0 &&
+                rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+                rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+            );
+        }
+
+        // Animate counters when they come into view
+        let countersAnimated = false;
+        window.addEventListener('scroll', function() {
+            const studentCount = document.getElementById('studentCount');
+            if (!countersAnimated && isInViewport(studentCount)) {
+                animateCounter(document.getElementById('studentCount'), 850);
+                animateCounter(document.getElementById('teacherCount'), 45);
+                animateCounter(document.getElementById('graduateCount'), 2500);
+                animateCounter(document.getElementById('yearCount'), 24);
+                countersAnimated = true;
+            }
+        });
+
+        // ===== LOAD ANNOUNCEMENTS =====
+        function loadAnnouncements() {
+            const announcements = [
+                {
+                    date: 'April 25, 2026',
+                    title: '📢 TAARIFA KWA WAHITIMU WA KIDATO CHA NNE 2025🛑 Badili Tahasusi kulingana na Ufaulu wako🛑 Zin',
+                    description: 'Taarifa muhimu kwa wahitimu wa kidato cha nne 2025 kuhusu mabadiliko ya tahasusi kulingana na ufaulu wako.',
+                    image: 'Zin.webp',
+                    type: 'image',
+                    format: 'webp'
+                },
+                {
+                    date: 'April 17, 2026',
+                    title: 'SKAUTI RSS',
+                    description: 'Shughuli za Skauti RSS zilizofanyika shuleni zikionesha nidhamu na maadili ya wanafunzi.',
+                    video: 'SKAUTI RSS.mp4',
+                    type: 'video'
+                },
+                {
+                    date: 'April 17, 2026',
+                    title: 'FORM ONE PREPARED Pass Out Siku ya Mahafali ya 21 ya Kidato Cha Sita 2026',
+                    description: 'Siku ya mahafali ya 21 ya kidato cha sita 2026 - Form One Prepared Pass Out ceremony.',
+                    video: 'FORM ONE PAREDPass Out Siku ya Mahafali ya 21 ya Kidato Cha Sita 2026.mp4',
+                    type: 'video'
+                }
+            ];
+
+            const grid = document.getElementById('announcementGrid');
+            grid.innerHTML = '';
+
+            announcements.forEach(ann => {
+                const card = document.createElement('div');
+                card.className = 'announcement-card';
+                
+                let mediaContent = '';
+                if (ann.type === 'video') {
+                    mediaContent = `
+                        <div class="announcement-video">
+                            <video controls width="100%" height="200">
+                                <source src="${ann.video}" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                    `;
+                } else {
+                    const imageSrc = ann.image;
+                    const isWebP = imageSrc.toLowerCase().endsWith('.webp');
+                    
+                    mediaContent = `
+                        <div class="announcement-image">
+                            <picture>
+                                ${isWebP ? 
+                                    `<source srcset="${imageSrc}" type="image/webp">
+                                     <img src="${imageSrc.replace('.webp', '.jpg')}" alt="${ann.title}" onerror="this.onerror=null; this.src='${imageSrc}';">` :
+                                    `<img src="${imageSrc}" alt="${ann.title}" onerror="this.onerror=null; this.src='fallback.jpg';">`
+                                }
+                            </picture>
+                        </div>
+                    `;
+                }
+                
+                card.innerHTML = `
+                    ${mediaContent}
+                    <div class="announcement-content">
+                        <span class="announcement-date">${ann.date}</span>
+                        <h4>${ann.title}</h4>
+                        <p>${ann.description}</p>
+                        <a href="news.html" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // ===== LOAD TESTIMONIALS =====
+        function loadTestimonials() {
+            const testimonials = [
+                {
+                    name: 'Sarah Mwakyembe',
+                    position: 'Form IV Graduate 2025',
+                    text: 'Ruhuwiko imenipa elimu bora na nidhamu niliyohitaji kufanikiwa maishani. Nawashukuru walimu na uongozi kwa msaada wao wote.',
+                    image: 'https://images.unsplash.com-1580489944761-15a19d654956?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80'
+                },
+                {
+                    name: 'Grace William',
+                    position: 'Parent',
+                    text: 'Nimefurahishwa sana na maendeleo ya binti yangu tangu ajiunge Ruhuwiko. Nidhamu na taaluma vimeongezeka sana.',
+                    image: 'https://images.unsplash.com-1573496359142-b8d87734a5a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80'
+                },
+                {
+                    name: 'Elizabeth Peter',
+                    position: 'Current Student - Form III',
+                    text: 'Napenda mazingira ya kujifunza hapa. Walimu wanatujali na kutusaidia kufikia malengo yetu ya kitaaluma.',
+                    image: 'https://images.unsplash.com-1567532939604-b6b5b0db2604?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80'
+                }
+            ];
+
+            const grid = document.getElementById('testimonialGrid');
+            testimonials.forEach(t => {
+                const card = document.createElement('div');
+                card.className = 'testimonial-card';
+                card.innerHTML = `
+                    <div class="quote-icon"><i class="fas fa-quote-right"></i></div>
+                    <p class="testimonial-text">"${t.text}"</p>
+                    <div class="testimonial-author">
+                        <div class="author-image">
+                            <img src="${t.image}" alt="${t.name}">
+                        </div>
+                        <div class="author-info">
+                            <h5>${t.name}</h5>
+                            <p>${t.position}</p>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // ===== NEWSLETTER FORM =====
+        document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            
+            // Simulate form submission
+            showNotification('Asante! Umejisajili kwa mafanikio. Angalia barua pepe yako.');
+            this.reset();
+        });
+
+        // ===== SMOOTH SCROLL FOR BACK TO TOP =====
+        document.getElementById('backToTop').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // ===== ACTIVE LINK HIGHLIGHT =====
+        const currentLocation = window.location.pathname.split('/').pop() || 'index.html';
+        const navLinks = document.querySelectorAll('.nav-menu a');
+        
+        navLinks.forEach(link => {
+            const linkPage = link.getAttribute('href');
+            if (linkPage === currentLocation) {
+                link.classList.add('active');
+            }
+        });
+
+        // ===== KEYBOARD NAVIGATION FOR SLIDER =====
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (e.key === 'ArrowRight') {
+                changeSlide(1);
+            }
+        });
+
+        // ===== INITIALIZE =====
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAnnouncements();
+            loadTestimonials();
+        });
+    </script>
+    
+    <!-- BACK TO TOP BUTTON -->
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+    
+    <script src="main.js"></script>
+</body>
+</html>
